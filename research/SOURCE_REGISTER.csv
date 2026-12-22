@@ -1,0 +1,5 @@
+source_id,project,source_title,source_type,url,publication_or_version_date,accessed_date,claims_supported,reliability_notes,status
+S-CAN-001,Canton Network,Official documentation,Primary documentation,https://docs.digitalasset.com/,,,,"To be reviewed",
+S-COR-001,R3 Corda,Official documentation,Primary documentation,https://docs.r3.com/,,,,"To be reviewed",
+S-RAY-001,Rayls,Official documentation,Primary documentation,https://docs.rayls.com/,,,,"To be reviewed",
+S-RAY-002,Rayls,Official source repository,Source code,https://github.com/raylsnetwork/Enygma,,,,To be reviewed
