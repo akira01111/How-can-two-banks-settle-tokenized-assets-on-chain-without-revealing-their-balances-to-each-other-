@@ -16,7 +16,7 @@ The comparison distinguishes balance confidentiality, transaction confidentialit
 
 ## Research status
 
-**Initial source review and Phase 2 evidence pass recorded — 25 verified findings (2026-12-24).** The latest Rayls guide says both Enygma editions still use Groth16/BN254 while migration is under audit; pinned Sovereign verifier and proof-API sources remain BN254. The repository records official documentation/vendor disclosures and pinned source-code observations. No independently reproduced DvP runtime test, deployed-contract parity check, independent audit, or deployed migration is claimed.
+**Documentation/static-source review and Phase 3 local-demo runtime observations recorded — 28 verified findings (2026-12-24).** The original 25 findings cover Canton, Corda 5.2, and Rayls documentation/source observations. Three additional findings record a read-only lookup on a local Rayls demo PNH, a 6-of-9 source-file comparison (three verifier implementation files differ from the pinned checkout), and seven runtime hash mismatches against pinned-build artifacts. These Phase 3 results are local-demo observations only. The latest Rayls guide says both Enygma editions still use Groth16/BN254 while migration is under audit. No DvP transaction was executed, no production PNH was checked, no production bytecode parity is claimed, and no independent security audit or deployed migration is claimed.
 
 ## Repository map
 
