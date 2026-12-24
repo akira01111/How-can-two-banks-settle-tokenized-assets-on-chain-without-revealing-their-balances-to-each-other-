@@ -1,6 +1,6 @@
 # How can two banks settle tokenized assets on-chain without revealing their balances to each other?
 
-Two banks can settle tokenized assets on-chain using privacy-preserving mechanisms and atomic Delivery-versus-Payment (DvP), without exposing their full internal balances to each other. This research compares how Canton Network, R3 Corda, and Rayls approach private interbank settlement.
+Two banks can settle tokenized assets on-chain using privacy-preserving mechanisms and atomic Delivery-versus-Payment (DvP), without exposing their full internal balances to each other. The exact visibility depends on transaction roles, network architecture, and infrastructure access.
 
 ## Research objective
 
@@ -8,15 +8,15 @@ Assess how institutional blockchain architectures can coordinate tokenized-asset
 
 ## Scope
 
-- **Canton Network:** stakeholder-based transaction privacy and atomic DvP.
-- **R3 Corda:** peer-to-peer transaction data sharing, transaction flows, and notary model.
-- **Rayls:** Sovereign Network architecture, Enygma, and private DvP.
+- **Canton Network:** stakeholder-based transaction privacy, Synchronizer roles, and a DAML asset-exchange sample.
+- **R3 Corda 5.2:** peer-to-peer transaction data sharing, transaction privacy enhancements, backchain resolution, and notary model.
+- **Rayls:** Sovereign Network architecture, Enygma, and private cross-chain DvP.
 
-The comparison will distinguish balance confidentiality, transaction confidentiality, counterparty visibility, operator visibility, and auditor/regulatory access. These are separate properties and must not be treated as interchangeable.
+The comparison distinguishes balance confidentiality, transaction confidentiality, counterparty visibility, operator visibility, auditor/regulatory access, and atomicity. These are separate properties.
 
 ## Research status
 
-**Status: Research setup.** No final technical conclusions or independent test results are claimed yet. Findings will be added only after source review and, where possible, independent code or runtime verification.
+**Initial source review recorded — 16 verified findings (2026-12-24).** Findings currently comprise official documentation observations and pinned source-code observations. No live DvP runtime test, deployed-contract parity check, or independent security audit is claimed.
 
 ## Repository map
 
@@ -24,15 +24,15 @@ The comparison will distinguish balance confidentiality, transaction confidentia
 |---|---|
 | `METHODOLOGY.md` | Evidence rules and research method |
 | `research/` | Scope, findings register, sources, open questions |
-| `evidence/` | Captured primary-source and verification evidence |
+| `evidence/` | Raw capture provenance, source pointers, and checksums |
 | `technical-review/` | Project-specific technical assessments |
-| `comparison/` | Cross-project comparison |
+| `comparison/` | Evidence-backed cross-project comparison |
 | `article/` | Publication draft |
 | `submission/` | Quest compliance checklist |
 
 ## Evidence policy
 
-Every material factual claim must be traceable to a source. Distinguish official claims, documentation observations, source-code observations, configuration observations, runtime observations, inferences, and unknowns. Do not describe a planned test as completed, or a documented capability as independently verified.
+Every material factual claim must be traceable to a source. Distinguish official claims, documentation observations, source-code observations, configuration observations, runtime observations, inferences, and unknowns. A VERIFIED documentation or code observation is not automatically runtime verification or proof of production deployment.
 
 ## Publication target
 
