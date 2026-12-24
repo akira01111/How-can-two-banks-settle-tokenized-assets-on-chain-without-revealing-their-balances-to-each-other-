@@ -42,6 +42,46 @@ Access date: 2026-12-24.
 
 Static source observation only. This does not establish bytecode/verifier parity with any deployed Enygma Public or Enygma Sovereign environment.
 
+## Current BN254 status — official vendor documentation
+
+- Page: Onchain Privacy: A Guide for Institutions (2027)
+- Last updated: 2026-12-23; accessed 2026-12-24
+- URL: https://www.rayls.com/learn/onchain-privacy
+- Finding: Rayls states both Enygma Public and Enygma Sovereign still use Groth16/BN254 and that migration off BN254 is underway under audit, with a full update planned for early 2027.
+- Boundary: vendor status statement; not an independent audit report or deployed-code verification.
+
+## Rayls AMA recap — planned proof-system direction
+
+- Page: https://www.rayls.com/blog/quantum-ai-privacy-ama-recap
+- Published: 2026-12-11; accessed 2026-12-24
+- Relevant sections: "What will Rayls Enygma move to?" and the mainnet-launch timing statement.
+- Finding: Rayls describes a planned mostly hash-based/STARK-like post-quantum ZK scheme, without naming it; it says the work is in audit and that moving away from Groth16/BN254 delayed Enygma Public mainnet launch.
+- Boundary: roadmap only; not implementation evidence. The Public mainnet timing must not be projected onto Enygma Sovereign.
+
+## Sovereign Enygma DvP verifiers
+
+- Repository: `raylsnetwork/rayls-sovereign-contracts`
+- Commit: `ed8863885c8ed5d5d317d47a34c063907192687a` (main, committed 2026-10-15)
+- Enygma introduction: `docs/enygma/Enygma_Introduction.md`, lines 1341-1351, blob SHA `0622cb591157efacc4d0fd7798ef67269d0bb98b`
+- DvP JoinSplit verifier: `src/rayls-protocol/Enygma/Enygma-DVP/EnygmaJoinSplitVerifier.sol`, lines 6-32 and 693-761, blob SHA `f13e2ba1cfdb68ddbe8aa96031f014c729bb5d5b`
+- ERC-721 ownership verifier: `src/rayls-protocol/Enygma/Enygma-DVP/Erc721OwnershipVerifier.sol`, lines 6-32 and 441-509, blob SHA `696d5b2032db16ac4ce1096f4707ffa406cd15dc`
+- DvP deposit verifier sample: `src/rayls-protocol/Enygma/Enygma-Payments/EnygmaDepositToDvpVerifierk2.sol`, lines 6-32 and 558-626, blob SHA `f3145836e2739503f5fc01b68730ed173f124065`
+- Immutable JoinSplit source: https://github.com/raylsnetwork/rayls-sovereign-contracts/blob/ed8863885c8ed5d5d317d47a34c063907192687a/src/rayls-protocol/Enygma/Enygma-DVP/EnygmaJoinSplitVerifier.sol
+- Immutable ERC-721 source: https://github.com/raylsnetwork/rayls-sovereign-contracts/blob/ed8863885c8ed5d5d317d47a34c063907192687a/src/rayls-protocol/Enygma/Enygma-DVP/Erc721OwnershipVerifier.sol
+
+## Sovereign proof API and trusted-setup source
+
+- Repository: `raylsnetwork/rayls-sovereign-gnark-api`
+- Commit: `be20e7fb1fcbafccbc5450d0b5900e27c2e53788` (main, committed 2026-10-15)
+- Setup command: `cmd/setup/setup_keys_verifiers/setup_keys_verifiers.go`, lines 76-91, blob SHA `734739534d28b9df5cfe8fe07c51705110bad23f`
+- Production circuits compile: `internal/ceremony/circuits.go`, lines 33-70, blob SHA `877696780dee376112cd895edbb6f88d7a8e3013`
+- Ceremony manifest: `ceremony/manifest.json`, lines 1-6, 163-168, 222-226, 304-308, blob SHA `7480d14be0b8134949e454ae67aa2e721684f9f2`
+- Ceremony design and production/dev key boundary: `docs/trusted-setup-ceremony.md`, lines 74-103, blob SHA `94988d38361132baca343e1d553fae2bac840343`
+- Immutable setup source: https://github.com/raylsnetwork/rayls-sovereign-gnark-api/blob/be20e7fb1fcbafccbc5450d0b5900e27c2e53788/cmd/setup/setup_keys_verifiers/setup_keys_verifiers.go
+- Immutable manifest: https://github.com/raylsnetwork/rayls-sovereign-gnark-api/blob/be20e7fb1fcbafccbc5450d0b5900e27c2e53788/ceremony/manifest.json
+
+Static source/manifest inspection only. The ceremony transcript was not independently replay-verified; public-source state is not deployed-code parity.
+
 ## Official documentation captures
 
 | Document | URL | Captured SHA-256 / date |
