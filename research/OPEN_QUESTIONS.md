@@ -36,7 +36,9 @@ This file tracks unresolved questions. Do not convert an open question into a fa
 - [x] Verify documented Hub, counterparty, and Private Network operator visibility.
 - [x] Verify documented DvP-specific auditor boundary: DvP-specific auditors are listed as unavailable. This does not resolve all deployment-level audit/API access questions.
 - [ ] Execute a reproducible Enygma Private Network DvP transaction and record exactly what it establishes.
-- [ ] Verify Enygma's BN254 proof dependency and migration status separately for the Public testnet pilot and Enygma Sovereign Private Network; do not infer deployment-level exposure from the generic vendor note.
+- [x] Verify from Rayls' pinned public Enygma source that the DvP Initiator and Destination circuits and Solidity Groth16 verifier use BN254 at the 2026-12-05 main-branch commit (F-020).
+- [ ] Verify whether the post-2026-12-06 migration away from BN254 has been implemented in a later public commit or release; the latest main head checked on 2026-12-24 still contained BN254 DvP code.
+- [ ] Verify exact verifier/version coverage and deployed-bytecode parity separately for Enygma Public and Enygma Sovereign Private Network; do not infer production deployment exposure from the public source snapshot.
 - [x] Record the distinction between Enygma Sovereign and Enygma Public; the latter is a separate testnet edition and must be called a testnet pilot.
 
 ## Closure rule
