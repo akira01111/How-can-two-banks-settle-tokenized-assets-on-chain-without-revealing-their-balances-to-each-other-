@@ -13,6 +13,7 @@ This review is specifically about **Corda 5.2** documentation. The first-pass Gi
 - **F-006 — Non-validating notary protocol:** the notary checks input uniqueness and signs. Virtual nodes resolve the backchain to issuance to verify state provenance and can see the history of tokens they receive. The same protocol's privacy table shows that the notary itself receives a narrower set of fields (for example, input references and output count) while commands/signers and signatures are hidden.
 - **F-007 — Transaction Privacy Enhancements:** the contract-verifying notary processes full transaction content. Participants can receive filtered transactions with Merkle proofs that reveal relevant output states and notary metadata. This increases privacy between participants but shifts trust and visibility to the notary operator.
 - **F-008 — Atomicity:** a Corda 5.2 UTXO transaction is documented as atomic: all proposed changes are accepted or none are. The docs also permit multiple financial-instrument states (for example cash and bonds) in one transaction.
+- **F-017 — Tutorial DvP flow:** the official Corda 5.2 CorDapp tutorial includes a voucher-for-apples scenario. The RedeemApplesFlow builds one redemption transaction with the AppleStamp voucher and BasketOfApples as inputs, an updated basket owned by the buyer as output, an AppleCommands.Redeem command, and both issuer and buyer as signatories. It initiates a counterparty session and calls finalize; the responder receives, verifies, signs and records the finality. The contract requires exactly two inputs—one voucher and one basket—and checks that the voucher issuer matches the farm. Voucher issuance and basket preparation occur in separate earlier transactions.
 
 ## Evidence and provenance
 
@@ -20,6 +21,9 @@ This review is specifically about **Corda 5.2** documentation. The first-pass Gi
 - `S-COR-003`: Non-Validating Notary Protocol, Corda 5.2.
 - `S-COR-004`: Notaries, Corda 5.2.
 - `S-COR-005`: Transactions, Corda 5.2.
+- `S-COR-006`: Write Flows, Corda 5.2 CorDapp tutorial.
+- `S-COR-007`: Write Contracts, Corda 5.2 CorDapp tutorial.
+- `S-COR-008`: Building Your First CorDapp, Corda 5.2.
 
 The official R3 documentation pages were reviewed in the browser. Direct `curl` downloads from Codespaces returned HTTP 403; this was a documentation-fetch restriction, not evidence that the pages or features are unavailable.
 
@@ -27,10 +31,11 @@ The official R3 documentation pages were reviewed in the browser. Direct `curl` 
 
 1. Distinguish notary visibility from virtual-node backchain visibility. They are not the same recipient or disclosure surface.
 2. Privacy depends on the selected notary protocol. Do not combine non-validating and contract-verifying models into one description.
-3. Generic UTXO transaction atomicity is not proof of a complete bilateral DvP application or specific cash/asset settlement workflow.
+3. The documented AppleStamp/BasketOfApples tutorial demonstrates a sample redemption transaction, not production tokenized cash-versus-security DvP or an institutional deployment.
 4. The exact deployed notary protocol, application flow, and bank-role topology remain unverified.
 
 ## Remaining verification scope
 
-- Inspect Corda 5.2 implementation and a concrete DvP flow without substituting Corda 5.3 or Corda 4 code.
-- Map buyer, seller, notary and other participant visibility in the same end-to-end DvP application.
+- Map buyer, seller, notary and other participant visibility in the same tutorial DvP flow; the tutorial selects a notary and finalizes a transaction but does not identify whether the network uses a validating or non-validating notary protocol.
+- Verify a financial-instrument application that exchanges tokenized cash/deposit against a tokenized asset; the apple voucher example is only a tutorial analogue.
+- Establish the tutorial's failure/rollback path and whether it is application-managed or protocol-level.
