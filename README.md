@@ -16,7 +16,7 @@ The comparison distinguishes balance confidentiality, transaction confidentialit
 
 ## Research status
 
-**Initial source review recorded — 16 verified findings (2026-12-24).** Findings currently comprise official documentation observations and pinned source-code observations. No live DvP runtime test, deployed-contract parity check, or independent security audit is claimed.
+**Initial source review and second evidence pass recorded — 19 verified findings (2026-12-24).** New documentation findings include the Corda 5.2 tutorial redemption flow and the separate Rayls Enygma Public testnet pilot and BN254 disclosure. Findings comprise official documentation/vendor disclosures and pinned source-code observations. No independently reproduced DvP runtime test, deployed-contract parity check, or independent security audit is claimed.
 
 ## Repository map
 
