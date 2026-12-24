@@ -41,6 +41,14 @@ The following primary sources were reviewed directly in the browser on 2026-12-2
 - Sovereign proof API and ceremony source: `raylsnetwork/rayls-sovereign-gnark-api` commit `be20e7fb1fcbafccbc5450d0b5900e27c2e53788`.
 - Immutable file pointers and blob SHAs: `evidence/rayls/raw/source-pointers.md`.
 
+## Sovereign target-network lookup method — source review
+
+Official Rayls architecture documentation and pinned deployment source were reviewed 2026-12-24. Per-network deployment lookup and source pointers are recorded in `evidence/rayls/raw/source-pointers.md` and finding F-025.
+
+The reviewed source path is: target Private Network Hub's `DeploymentProxyRegistryV1.getContract("Dvp")` → `Dvp.verifierContractAddress()` → `DvpVerifierAggregator` → three specialised verifier proxies → implementation addresses. The Hub address book is network-specific; the example registry in `.env.example-local` is local development configuration only.
+
+No target production network RPC, chain ID, deployment registry address, actual verifier addresses, block number or deployed runtime bytecode hashes were available. This review therefore establishes the supported verification method, not the deployed version of any named production network.
+
 ## Repository snapshots recorded by the first pass
 
 | Repository | Branch | Commit | Commit date |
