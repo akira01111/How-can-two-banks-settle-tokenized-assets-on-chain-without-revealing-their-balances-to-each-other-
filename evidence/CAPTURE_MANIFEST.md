@@ -49,6 +49,15 @@ The reviewed source path is: target Private Network Hub's `DeploymentProxyRegist
 
 No target production network RPC, chain ID, deployment registry address, actual verifier addresses, block number or deployed runtime bytecode hashes were available. This review therefore establishes the supported verification method, not the deployed version of any named production network.
 
+## Phase 3 deployment-verification procedure
+
+- The read-only runtime audit script is `evidence/phase-3/verify_pnh_runtime.mjs`.
+- The execution and interpretation guide is `evidence/phase-3/RUNTIME_VERIFICATION_RUNBOOK.md`.
+- Both are authored for the pinned `rayls-sovereign-contracts` commit `ed8863885c8ed5d5d317d47a34c063907192687a`.
+- The script uses only read-only JSON-RPC calls and requires a target network's `PNH_RPC_URL` and `PNH_DEPLOYMENT_PROXY_REGISTRY` in the authorised local environment. It does not use a private key or send transactions.
+- It resolves the DvP verifier chain, reads runtime code hashes and compares the verifier/aggregator/proxy code with local artifacts compiled from the pinned source. Output masks addresses and omits the RPC URL.
+- This procedure has not yet been run against a named target Private Network Hub. Runtime address/bytecode parity remains OPEN.
+
 ## Repository snapshots recorded by the first pass
 
 | Repository | Branch | Commit | Commit date |
