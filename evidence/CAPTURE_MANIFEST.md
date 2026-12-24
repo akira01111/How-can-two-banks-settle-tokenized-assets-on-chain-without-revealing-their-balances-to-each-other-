@@ -3,7 +3,7 @@
 ## Bundle provenance
 
 - User-supplied artifact: `first-pass-raw-bundle.tar.gz`
-- Captured from GitHub Codespaces by account `akira2240` on 2026-12-24.
+- Captured through a secondary GitHub Codespaces research environment on 2026-12-24.
 - SHA-256: `e419fe8ab49bd1de2dcbacdada792b800c810eaa7bbbba882a59d0e415411508`
 - Archive integrity was checked after upload; all files listed in the archive were readable.
 - The bundle contains GitHub search JSON, repository/commit metadata, downloaded Canton and Rayls docs, and stderr logs.
