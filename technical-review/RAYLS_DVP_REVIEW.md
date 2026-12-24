@@ -2,7 +2,7 @@
 
 ## Review status
 
-INITIAL DOCUMENTATION AND STATIC SOURCE REVIEW COMPLETE — checked 2026-12-24. No testnet transaction or runtime DvP test was executed in this pass.
+DOCUMENTATION AND STATIC SOURCE REVIEW COMPLETE; LOCAL DEMO PNH READ-ONLY RUNTIME LOOKUP ALSO RECORDED — checked 2026-12-24. No DvP transaction was executed and no production PNH was inspected.
 
 ## Scope boundary
 
@@ -77,3 +77,16 @@ This review concerns Enygma Sovereign and private cross-chain DvP. Enygma Public
 - Resolve the registered Dvp, call `verifierContractAddress()`, then identify the three proxy and implementation addresses from the aggregator/proxy storage; record each runtime bytecode hash.
 - Compare the deployed runtime code to artifacts compiled from the exact pinned commit and compiler settings; separately verify the proof API/circuit version and corresponding verification keys. Do not treat the local .env example address as production evidence.
 - Continue deployment-specific review of governance/audit API exposure and access control before making claims beyond the documented operator view-key model.
+
+
+## Phase 3 local demo PNH runtime observations — 2026-12-24
+
+- **F-026 — Local registry-to-verifier lookup:** on the local demo PNH (chain 1337, block 1977), the registry resolved Dvp, Dvp returned the DvpVerifierAggregator, and the read-only script resolved the three verifier proxies and implementation references. The report records zero transactions and no private key use. This is local-demo runtime evidence only.
+- **F-027 — Source comparison divergence:** six of nine compared Solidity files match the pinned checkout. Three implementation files differ: EnygmaJoinSplitVerifier.sol, Erc721OwnershipVerifier.sol, and Erc1155JoinSplitVerifier.sol. Exact file hashes are retained in `evidence/phase-3/raw/local-demo-source-checksums.txt`.
+- **F-028 — Runtime/artifact hash mismatch:** all seven runtime hashes (aggregator, three proxies, three implementations) differ from Hardhat deployed-bytecode artifact hashes compiled from the pinned checkout. The report is in `evidence/phase-3/raw/local-demo-runtime-report.json`.
+
+### Interpretation boundary for F-026 to F-028
+
+The local contracts image digest is `sha256:2d11c35434cbea4e5ae606c04f91fbe7518b71c5c65973a429d466291a3b879d`; the image did not expose revision/version labels. The image's `privacy-node-batches.ts` source file matched the pinned checkout by SHA-256, but that proves identity of one file only. The local contracts deployment stopped at `PUBLIC_CHAIN_ID not set`; PNH, Proofs API and privacy nodes were healthy. The three verifier implementation source differences may explain part of the runtime mismatch. They do not establish a proof-system migration, exploit, or malicious change. The aggregator/proxy hash mismatches remain unexplained even though their compared source files match. Compiler settings/version, metadata suffixes, immutable references, linked libraries and exact build provenance remain open. No DvP transaction or production bytecode parity is claimed.
+
+See `evidence/phase-3/LOCAL_DEMO_RUNTIME_AUDIT.md` for the full method and limits.
