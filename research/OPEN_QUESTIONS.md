@@ -30,6 +30,16 @@ This file tracks unresolved questions. Do not convert an open question into a fa
 
 ## Rayls
 
+### Local demo Phase 3 observations (not production)
+
+- [x] Execute a read-only lookup on the local full-demo PNH: chain ID 1337, block 1977; resolve registry -> Dvp -> DvpVerifierAggregator -> three specialised verifier proxies and implementations (F-026).
+- [x] Compare nine Solidity files between the pinned contracts checkout and the running contracts container: six match and three verifier implementation files differ (F-027).
+- [x] Record seven runtime bytecode hash mismatches against artifacts compiled from the pinned source checkout on the local PNH (F-028).
+- [ ] Review the unified diffs of EnygmaJoinSplitVerifier.sol, Erc721OwnershipVerifier.sol, and Erc1155JoinSplitVerifier.sol.
+- [ ] Explain all seven runtime hash mismatches, including aggregator/proxy mismatches where the compared source files match; inspect compiler version/settings, metadata, immutable references, and linked libraries.
+- [ ] If a complete local deployment is needed, correct the missing PUBLIC_CHAIN_ID in a separate clean stack; preserve the existing partial stack and its volumes.
+
+
 - [x] Identify Enygma Sovereign and private DvP components relevant to the scenario.
 - [x] Trace the Enygma DvP contract settlement path in the pinned official repository commit.
 - [x] Verify documented supported token standards and asset/payment combinations.
