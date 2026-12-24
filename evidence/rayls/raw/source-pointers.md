@@ -69,6 +69,33 @@ Static source observation only. This does not establish bytecode/verifier parity
 - Immutable JoinSplit source: https://github.com/raylsnetwork/rayls-sovereign-contracts/blob/ed8863885c8ed5d5d317d47a34c063907192687a/src/rayls-protocol/Enygma/Enygma-DVP/EnygmaJoinSplitVerifier.sol
 - Immutable ERC-721 source: https://github.com/raylsnetwork/rayls-sovereign-contracts/blob/ed8863885c8ed5d5d317d47a34c063907192687a/src/rayls-protocol/Enygma/Enygma-DVP/Erc721OwnershipVerifier.sol
 
+## Sovereign Private Network deployment registry and DvP verifier wiring
+
+Official architecture pages, accessed 2026-12-24:
+- Enygma Sovereign: https://docs.rayls.com/docs/a-warm-introduction-to-rayls-enygma
+- Private Network Technical Architecture: https://docs.rayls.com/docs/private-network-architecture
+- Running Rayls Enygma: https://docs.rayls.com/docs/running-rayls-enygma
+
+Pinned source repository: `raylsnetwork/rayls-sovereign-contracts`, commit `ed8863885c8ed5d5d317d47a34c063907192687a` (2026-10-15).
+
+| File | Lines reviewed | Blob SHA | What it establishes |
+|---|---:|---|---|
+| `src/rayls-protocol/DeploymentProxyRegistry/DeploymentProxyRegistryV1.sol` | 75-85; 151-191; 205-223 | `76d78dc7520cb7d855bccf0c904f443607890baf` | Network address book; name-to-address lookup and enumeration |
+| `src/rayls-protocol/Enygma/Enygma-DVP/Dvp.sol` | 157-158; 188-192 | `af2b4ecc897aaa144b77dd918f549c2a3ba15af0` | Dvp exposes its verifier aggregator address |
+| `src/rayls-protocol/Enygma/Enygma-DVP/DvpVerifierAggregator.sol` | 11-23 | `052bdf786bf94a4c93cf3d1370ad1a9c14d44f10` | Three specialised verifier proxy references are set at initialization |
+| `hardhat/tasks/deploy/private-hub-batches.ts` | 255-291 | `e958bb414369590c1990432d435fd0dff794d0a2` | Deploys DvpVerifierAggregator and specialised JoinSplit/ERC-721/ERC-1155 implementations and proxies, then wires them to Dvp |
+| `hardhat/tasks/deploy/private-hub.ts` | 475-511; 594-619; 704-725 | `f5f9a0f989d6e24c8ffd8bd356211283529aa0bc` | Registers Dvp in the address book and sets Enygma/DvP configuration |
+| `src/privateHub/AccessControl/RaylsAccessManaged.sol` | 1-50 | `92cac7c0d66e14605e4bd8d451721aabef570bd4` | Authority is stored in an ERC-7201 namespaced slot |
+| `.env.example-local` | 24-31 | `ac1379e1c3b33018fe5b35b1ab45e4b7f303ccfb` | PNH RPC and registry values shown are local Docker development examples only |
+
+Important lookup detail:
+- Registry `getContract("Dvp")` → Dvp `verifierContractAddress()` → DvpVerifierAggregator.
+- Aggregator fields are private storage addresses for Enygma JoinSplit, ERC-721 ownership and ERC-1155 JoinSplit verifier proxies.
+- Each specialised proxy has a private `verifierAddress` field referring to its implementation. These references can be read from storage only after verifying the deployed version's storage layout.
+- The separate `raylsnetwork/Enygma` research repository's `GenericGroth16Verifier.sol` is not the verifier wired by the pinned Sovereign PNH deploy task. Do not conflate the two.
+
+No specific production PNH RPC URL, registry address, chain ID, deployed verifier addresses or runtime code hashes were available in this review. Deployment parity remains open.
+
 ## Sovereign proof API and trusted-setup source
 
 - Repository: `raylsnetwork/rayls-sovereign-gnark-api`
