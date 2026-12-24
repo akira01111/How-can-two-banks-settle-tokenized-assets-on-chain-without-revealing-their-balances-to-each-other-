@@ -16,7 +16,7 @@ The comparison distinguishes balance confidentiality, transaction confidentialit
 
 ## Research status
 
-**Initial source review and Phase 2 evidence pass recorded — 24 verified findings (2026-12-24).** The latest Rayls guide says both Enygma editions still use Groth16/BN254 while migration is under audit; pinned Sovereign verifier and proof-API sources remain BN254. The repository records official documentation/vendor disclosures and pinned source-code observations. No independently reproduced DvP runtime test, deployed-contract parity check, independent audit, or deployed migration is claimed.
+**Initial source review and Phase 2 evidence pass recorded — 25 verified findings (2026-12-24).** The latest Rayls guide says both Enygma editions still use Groth16/BN254 while migration is under audit; pinned Sovereign verifier and proof-API sources remain BN254. The repository records official documentation/vendor disclosures and pinned source-code observations. No independently reproduced DvP runtime test, deployed-contract parity check, independent audit, or deployed migration is claimed.
 
 ## Repository map
 
