@@ -29,14 +29,16 @@ Use a separate clone or the already-fetched source tree, pinned to the exact rev
 cd "$HOME/dvp-terminal-research/phase-2-rayls-bn254/Contracts"
 
 git checkout --detach ed8863885c8ed5d5d317d47a34c063907192687a
+git submodule update --init --recursive
 
 npm ci
 npx hardhat compile
 ```
 
-Copy `evidence/phase-3/verify_pnh_runtime.mjs` from the research repository into this source tree, then run:
+Copy the script from the research Codespace workspace into this source tree, then run:
 
 ```bash
+cp /workspaces/How-can-two-banks-settle-tokenized-assets-on-chain-without-revealing-their-balances-to-each-other-/evidence/phase-3/verify_pnh_runtime.mjs .
 node verify_pnh_runtime.mjs
 ```
 
