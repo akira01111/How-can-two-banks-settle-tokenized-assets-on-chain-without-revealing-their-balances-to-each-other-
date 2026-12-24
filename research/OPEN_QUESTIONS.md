@@ -23,7 +23,10 @@ This file tracks unresolved questions. Do not convert an open question into a fa
 - [x] Verify Corda 5.2 data-sharing models for non-validating and contract-verifying notary protocols.
 - [x] Verify documented notary roles and protocol-specific visibility.
 - [x] Establish how transaction resolution/backchain sharing affects historical data visibility in Corda 5.2.
-- [ ] Verify a concrete Corda 5.2 DvP application flow and its notary behavior. Generic UTXO transaction atomicity is not sufficient to close this question.
+- [x] Verify a concrete Corda 5.2 tutorial DvP flow: the AppleStamp/BasketOfApples redemption consumes the voucher and basket together and transfers the basket in one transaction (F-017).
+- [ ] Map which notary protocol the Corda 5.2 tutorial/application uses and what the notary versus counterparties can see in that exact DvP flow.
+- [ ] Verify a financial-instrument DvP application exchanging tokenized cash/deposit against a tokenized asset; the apple tutorial is not a production bank-settlement example.
+- [ ] Verify the sample's failure and rollback path; the tutorial flow is not sufficient evidence for end-to-end failure handling.
 
 ## Rayls
 
@@ -32,7 +35,8 @@ This file tracks unresolved questions. Do not convert an open question into a fa
 - [x] Verify documented supported token standards and asset/payment combinations.
 - [x] Verify documented Hub, counterparty, and Private Network operator visibility.
 - [x] Verify documented DvP-specific auditor boundary: DvP-specific auditors are listed as unavailable. This does not resolve all deployment-level audit/API access questions.
-- [ ] Execute a reproducible testnet transaction and record exactly what it establishes.
+- [ ] Execute a reproducible Enygma Private Network DvP transaction and record exactly what it establishes.
+- [ ] Verify Enygma's BN254 proof dependency and migration status separately for the Public testnet pilot and Enygma Sovereign Private Network; do not infer deployment-level exposure from the generic vendor note.
 - [x] Record the distinction between Enygma Sovereign and Enygma Public; the latter is a separate testnet edition and must be called a testnet pilot.
 
 ## Closure rule
