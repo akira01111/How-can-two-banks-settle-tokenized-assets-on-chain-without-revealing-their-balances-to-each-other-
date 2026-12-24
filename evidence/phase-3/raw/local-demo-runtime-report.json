@@ -1,0 +1,106 @@
+{
+  "audit_type": "read-only Rayls Enygma Sovereign PNH verifier lookup",
+  "generated_at_utc": "2026-12-24T15:37:21.841Z",
+  "source_repository_commit": "ed8863885c8ed5d5d317d47a34c063907192687a",
+  "rpc_url_recorded": false,
+  "private_key_used": false,
+  "transactions_sent": 0,
+  "chain_id": "1337",
+  "block_number": 1977,
+  "block_hash": "0x86f3188010319b0686e27d4facd2ecbcfa8802e0276d1ab9ac08e4b15f7a762d",
+  "registry": {
+    "address": "0x4A67…5319",
+    "runtime_bytes": 170,
+    "runtime_keccak256": "0xf2a38e881f11a1921bffc46e97ce8bcf18b023727f2dee2765c6615059bf83c3"
+  },
+  "dvp": {
+    "address": "0x6F6f…8f78",
+    "runtime_bytes": 21470,
+    "runtime_keccak256": "0x6f979755b9e8d876d0124871ca6196879fe5171ca56538ac9d306218392120b3"
+  },
+  "dvp_verifier_aggregator": {
+    "label": "DvpVerifierAggregator",
+    "address": "0x525C…8417",
+    "runtime_bytes": 4700,
+    "runtime_keccak256": "0x1f4bfd980c6d7276c216246a69c0a14f4884ebb5f7bf29259fa0956b4da62150",
+    "artifact": "artifacts/src/rayls-protocol/Enygma/Enygma-DVP/DvpVerifierAggregator.sol/DvpVerifierAggregator.json",
+    "artifact_runtime_keccak256": "0x86e69e7021f57c6a9c4ae485a4f131585b3a24d9d469c1da7646a3588bd1a0f3",
+    "matches_pinned_build": false,
+    "artifact_note": null
+  },
+  "verifiers": [
+    {
+      "role": "EnygmaJoinSplit",
+      "aggregator_storage_slot": 0,
+      "proxy": {
+        "label": "EnygmaJoinSplit proxy",
+        "address": "0x2a81…4849",
+        "runtime_bytes": 1283,
+        "runtime_keccak256": "0xaeb0e1b93f052aea643dad5f3b42f5dc30ff427eff6b9db149959bb98f7b9f35",
+        "artifact": "artifacts/src/rayls-protocol/Enygma/Enygma-DVP/EnygmaJoinSplitVerifierProxy.sol/EnygmaJoinSplitVerifierProxy.json",
+        "artifact_runtime_keccak256": "0xde6b6ce1f185f1ace27972d215d41bd7d7f9b2796db4500a21af08825fb0a3b4",
+        "matches_pinned_build": false,
+        "artifact_note": null
+      },
+      "implementation": {
+        "label": "EnygmaJoinSplit implementation",
+        "address": "0x38a0…93D4",
+        "runtime_bytes": 9125,
+        "runtime_keccak256": "0xa8d749cb48147da58668dc952b94c233828b7819f701e7665aebe8f607598ca5",
+        "artifact": "artifacts/src/rayls-protocol/Enygma/Enygma-DVP/EnygmaJoinSplitVerifier.sol/EnygmaJoinSplitVerifier.json",
+        "artifact_runtime_keccak256": "0x76b8ac524f125b96f2f42469492c13234843f49af3f15fcf07c3381877d80e42",
+        "matches_pinned_build": false,
+        "artifact_note": null
+      }
+    },
+    {
+      "role": "Erc721Ownership",
+      "aggregator_storage_slot": 1,
+      "proxy": {
+        "label": "Erc721Ownership proxy",
+        "address": "0xb9bE…2a6C",
+        "runtime_bytes": 1286,
+        "runtime_keccak256": "0x713dc28f429571aa6c709868b1a885006a40202ea550fd7915879e4d7929eb68",
+        "artifact": "artifacts/src/rayls-protocol/Enygma/Enygma-DVP/Erc721OwnershipVerifierProxy.sol/Erc721OwnershipVerifierProxy.json",
+        "artifact_runtime_keccak256": "0xf4ee22f7df442fc0a0314ecbb3cfe6ecc9e6414027f5e221385b5bb06fdf5b42",
+        "matches_pinned_build": false,
+        "artifact_note": null
+      },
+      "implementation": {
+        "label": "Erc721Ownership implementation",
+        "address": "0x5fc7…177c",
+        "runtime_bytes": 5877,
+        "runtime_keccak256": "0xb9087d84f56f2e3eef2ab972e8f8b4d54ffe1e317edcf8dcf904f7c1ffa7ac12",
+        "artifact": "artifacts/src/rayls-protocol/Enygma/Enygma-DVP/Erc721OwnershipVerifier.sol/Erc721OwnershipVerifier.json",
+        "artifact_runtime_keccak256": "0xc17ae22a028533ddc5fac7389f3a471a78b6d2598c747d1fc132fce27022a251",
+        "matches_pinned_build": false,
+        "artifact_note": null
+      }
+    },
+    {
+      "role": "Erc1155JoinSplit",
+      "aggregator_storage_slot": 2,
+      "proxy": {
+        "label": "Erc1155JoinSplit proxy",
+        "address": "0x8A93…e5D8",
+        "runtime_bytes": 1283,
+        "runtime_keccak256": "0xb3f0d9a5875f85a4b6d937e5878ff3deffc0141497e7a15eaf286fc4842b8882",
+        "artifact": "artifacts/src/rayls-protocol/Enygma/Enygma-DVP/Erc1155JoinSplitVerifierProxy.sol/Erc1155JoinSplitVerifierProxy.json",
+        "artifact_runtime_keccak256": "0xb60b2db883b40f7ff72a9e679e1d517850e24daeb3c8ab0672bc2d38b09ef419",
+        "matches_pinned_build": false,
+        "artifact_note": null
+      },
+      "implementation": {
+        "label": "Erc1155JoinSplit implementation",
+        "address": "0xB820…e680",
+        "runtime_bytes": 9129,
+        "runtime_keccak256": "0x92644d2c195e4e555241f8d997abfc61d1a86241f06ef3ffa3376969564a0667",
+        "artifact": "artifacts/src/rayls-protocol/Enygma/Enygma-DVP/Erc1155JoinSplitVerifier.sol/Erc1155JoinSplitVerifier.json",
+        "artifact_runtime_keccak256": "0x09be4180f2677ba9af6407bfc5bd77176794703ed54c7a7cf3a740a9b9b8787b",
+        "matches_pinned_build": false,
+        "artifact_note": null
+      }
+    }
+  ],
+  "interpretation": "Artifact hash matches confirm runtime bytecode equality to the local pinned build for the checked contracts only. They do not independently identify the running Proofs API image, its proving-key files, or deployed verification-key ceremony provenance."
+}
