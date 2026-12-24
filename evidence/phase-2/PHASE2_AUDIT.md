@@ -7,7 +7,7 @@
 - Archive size: 876,707 bytes
 - Inspected: 2026-12-24
 - Integrity: tar listing and extraction succeeded.
-- Account identifier hygiene: scan of all extracted text found no literal `akira2240` string.
+- Account identifier hygiene: scan of all extracted text found no secondary-account username.
 
 The original uploaded binary archive is not stored in this repository as of this audit. This repository stores its archive hash, this audit, and detached checksums for the extracted files. Do not describe the binary archive itself as committed.
 
