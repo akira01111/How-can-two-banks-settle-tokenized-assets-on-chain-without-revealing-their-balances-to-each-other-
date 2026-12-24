@@ -12,27 +12,28 @@ This file tracks unresolved questions. Do not convert an open question into a fa
 
 ## Canton Network
 
-- [ ] Verify the precise visibility model for buyer, seller, asset issuer/registrar, payment provider, hosting validator, and any observers in a concrete institutional topology. Party-level and Synchronizer behavior are documented, but the full bank settlement mapping remains open.
+- [ ] Resolve the exact Synchronizer metadata visibility semantics. The detailed developer-doc section enumerates message sizes, timestamps, confirmations and participant/validator identifiers, while the same page's summary table says the Synchronizer sees nothing and metadata is encrypted entirely (F-016).
+- [ ] Verify the precise visibility model for buyer, seller, asset issuer/registrar, payment provider, hosting validator, and observers in a concrete institutional topology. Party-level and Synchronizer behavior is documented, but the full bank settlement mapping remains open.
 - [ ] Verify a production-relevant DvP flow and atomicity from a primary application or deployment. A performance-driver DAML asset-exchange sample is verified, but is not treated as a production DvP implementation.
-- [x] Establish what the Synchronizer can and cannot observe (payload versus encrypted envelope/routing metadata).
+- [x] Establish the detailed Synchronizer content/metadata distinction recorded in F-002; wording discrepancy remains open under the first item above.
 - [x] Record documented assumptions around participant/party validator visibility. The hosting validator sees its party's data.
 
 ## R3 Corda
 
-- [x] Verify the Corda 5.2 data-sharing models for non-validating and contract-verifying notary protocols.
+- [x] Verify Corda 5.2 data-sharing models for non-validating and contract-verifying notary protocols.
 - [x] Verify documented notary roles and protocol-specific visibility.
 - [x] Establish how transaction resolution/backchain sharing affects historical data visibility in Corda 5.2.
 - [ ] Verify a concrete Corda 5.2 DvP application flow and its notary behavior. Generic UTXO transaction atomicity is not sufficient to close this question.
 
 ## Rayls
 
-- [x] Identify the Enygma Sovereign and private DvP components relevant to the scenario.
+- [x] Identify Enygma Sovereign and private DvP components relevant to the scenario.
 - [x] Trace the Enygma DvP contract settlement path in the pinned official repository commit.
 - [x] Verify documented supported token standards and asset/payment combinations.
 - [x] Verify documented Hub, counterparty, and Private Network operator visibility.
-- [x] Verify the documented DvP-specific auditor boundary: DvP-specific auditors are listed as unavailable. This does not resolve all deployment-level audit/API access questions.
+- [x] Verify documented DvP-specific auditor boundary: DvP-specific auditors are listed as unavailable. This does not resolve all deployment-level audit/API access questions.
 - [ ] Execute a reproducible testnet transaction and record exactly what it establishes.
-- [x] Record the distinction between Enygma Sovereign and Enygma Public; the latter is a separate testnet edition and must be called a testnet pilot in this research.
+- [x] Record the distinction between Enygma Sovereign and Enygma Public; the latter is a separate testnet edition and must be called a testnet pilot.
 
 ## Closure rule
 
