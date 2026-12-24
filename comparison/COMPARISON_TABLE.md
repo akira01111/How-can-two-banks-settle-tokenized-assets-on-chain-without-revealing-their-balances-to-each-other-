@@ -23,7 +23,7 @@ PARTIAL — VERIFIED DOCUMENTATION AND STATIC SOURCE REVIEW, checked 2026-12-24.
 
 Rayls' November 27, 2026 announcement describes DvP on the Enygma Public **testnet pilot**, with a different published visibility model from the Enygma Sovereign Private Network column above: public observers see offer/deadline/lifecycle status but not parties, token types or amounts; the direct counterparty sees the terms and maker; the Rayls Foundation-held pilot auditor key can see both parties, tokens and amounts. This is a vendor-described pilot using test accounts, not an independent runtime verification and not a substitute for the Private Network evidence.
 
-**Current cryptography status (2026-12-23):** Rayls' latest guide says both Enygma Public and Enygma Sovereign still use Groth16 on BN254 and that the migration is underway under audit, with a full update planned for early 2027. The Public edition remains a testnet pilot; this status must not be confused with the Sovereign edition's permissioned Private Network deployment. The inspected public Enygma, Sovereign contracts and Sovereign proof-API code snapshots still show BN254, but the exact deployed versions have not been checked. See F-019 to F-024.
+**Current cryptography status (2026-12-23):** Rayls' latest guide says both Enygma Public and Enygma Sovereign still use Groth16 on BN254 and that the migration is underway under audit, with a full update planned for early 2027. The Public edition remains a testnet pilot; this status must not be confused with the Sovereign edition's permissioned Private Network deployment. The inspected public Enygma, Sovereign contracts and Sovereign proof-API code snapshots still show BN254, but the exact deployed versions have not been checked. Each Private Network has its own Hub registry; the pinned deployment source wires Dvp → DvpVerifierAggregator → three specialised verifier proxies. A target-network RPC and registry address are required to establish actual deployed bytecode (F-025). The local .env example address is not a production endpoint. See F-019 to F-025.
 
 ## Interpretation rule
 
@@ -33,4 +33,4 @@ Compare equivalent roles and information categories. A system that hides data fr
 
 - Canton: F-001 to F-005 and F-016
 - Corda 5.2: F-006 to F-008 and F-017
-- Rayls: F-009 to F-015 and F-018 to F-024
+- Rayls: F-009 to F-015 and F-018 to F-025
