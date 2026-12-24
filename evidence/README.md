@@ -6,6 +6,7 @@ Store evidence artifacts by project and preserve their provenance.
 
 - `CAPTURE_MANIFEST.md`: first-pass and Phase 2 archive checksums, repository commits, and document hashes.
 - `phase-2/`: Phase 2 Rayls BN254 archive audit and detached checksums for extracted raw files.
+- `phase-3/`: read-only runbook and script for resolving and hashing the DvP verifiers on a specific Enygma Sovereign Private Network Hub.
 - `canton/raw/`: immutable source pointers, document capture reference, exact file/line ranges and blob SHAs.
 - `corda/raw/`: official Corda 5.2 documentation pointers, version, sections and access limitations.
 - `rayls/raw/`: pinned Solidity/relayer source pointers and downloaded documentation checksums.
