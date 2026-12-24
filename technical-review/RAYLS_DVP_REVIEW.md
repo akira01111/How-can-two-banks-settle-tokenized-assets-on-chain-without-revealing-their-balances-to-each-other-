@@ -18,9 +18,22 @@ This review concerns Enygma Sovereign and private cross-chain DvP. Enygma Public
 - **F-014 — Two-member network:** with only two participants, the documented anonymity set does not hide counterparty identity, although the Enygma transfer amount remains hidden from the other member.
 - **F-015 — Relayer terms:** static relayer code carries per-swap amounts, resource IDs, token types and token IDs/addresses and compares the terms against the received swap message. This is per-transaction validation, not disclosure of a bank's unrelated balances.
 
+## Adjacent Enygma Public testnet pilot — separate from Private Network DvP
+
+- **F-018 — Public pilot visibility:** Rayls' 2026-11-27 announcement says Enygma Public DvP is live on testnet. It states that the public sees offer deadline and lifecycle status, not the parties/tokens/amounts; the relayer sees no more than the public; the counterparty sees the terms and maker identity; and the pilot auditor sees both parties, tokens and amounts. Rayls says the Rayls Foundation holds the auditor key on this pilot.
+- The announcement says screenshots use test accounts on a private copy of the testnet chain. It is an official vendor demonstration, not an independently reproduced transaction or evidence about production.
+- Do not carry this visibility matrix over to Enygma Sovereign Private Network DvP. The Public testnet pilot and Private Network Hub are separate deployment contexts.
+
+## Cryptographic disclosure requiring scope verification
+
+- **F-019 — BN254 dependency and migration note:** Rayls' 2026-12-07 editorial note says Enygma's zero-knowledge proofs currently run on BN254 and that it is moving the proofs off BN254 after the Ethereum Foundation's 2026-12-06 security warning. The Foundation's warning says BN254 should be treated as insecure, including against classical attackers.
+- This is a verified vendor disclosure and public cryptographic advisory, not proof that a specific live private-network deployment is exploitable. Exact verifier/version coverage across Enygma Public and Enygma Sovereign, and whether the migration has completed, remain unverified.
+
 ## Evidence and provenance
 
 - Official documentation: `S-RAY-003` through `S-RAY-007`.
+- Enygma Public DvP pilot announcement and BN254 disclosure: `S-RAY-010`.
+- Ethereum Foundation BN254 security advisory: `S-EF-001`.
 - Enygma DvP Solidity source: `S-RAY-008`, commit `ed8863885c8ed5d5d317d47a34c063907192687a`.
 - Relayer source: `S-RAY-009`, commit `b01b427de4cfc2ac66e75eba0d5070b73a3b137c`.
 
@@ -34,6 +47,7 @@ This review concerns Enygma Sovereign and private cross-chain DvP. Enygma Public
 
 ## Remaining verification scope
 
-- Independently execute or trace a reproducible DvP transaction and record network, chain ID, contract addresses, transaction hash, block, procedure and results.
+- Independently execute or trace a reproducible Enygma Private Network DvP transaction and record network, chain ID, contract addresses, transaction hash, block, procedure and results.
+- Verify the exact BN254 verifier and proof-system versions deployed for Enygma Sovereign Private Network versus Enygma Public, and verify the status and code/deployment of Rayls' stated migration away from BN254.
 - Validate deployed Hub contract addresses/versions against the pinned source.
 - Continue deployment-specific review of governance/audit API exposure and access control before making claims beyond the documented operator view-key model.
