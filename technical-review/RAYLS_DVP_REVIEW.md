@@ -30,11 +30,22 @@ This review concerns Enygma Sovereign and private cross-chain DvP. Enygma Public
 - **F-020 — Pinned DvP source-code confirmation:** the latest public Enygma main head checked on 2026-12-24 was commit a2f3930b574609e384463b1510ef6755fcc4de03 (committed 2026-12-05). At this commit, source_of_true.md says DvP Initiator, DvP Destination, Payment and Auditor circuits use Groth16 over BN254; setup.go compiles the Initiator and Destination circuits with ecc.BN254.ScalarField(); and GenericGroth16Verifier.sol uses the BN254 scalar-field modulus and pairing precompile. This is stronger than a general vendor statement, but remains a pinned source observation, not deployment parity.
 - This is a verified vendor disclosure and public cryptographic advisory, not proof that a specific live private-network deployment is exploitable. Exact verifier/version coverage across Enygma Public and Enygma Sovereign, and whether the migration has completed, remain unverified.
 
+## Current vendor position and Sovereign proof-system review — 2026-12-24
+
+- **F-021 — Both editions still use BN254 according to Rayls' 2026-12-23 guide:** Rayls says the ZK proofs in both Enygma Public and Enygma Sovereign currently use Groth16 on BN254, with the cryptography work under audit and migration off BN254 underway. It plans a full update in early 2027. The same guide distinguishes Public as a testnet pilot with test tokens and Sovereign as running on permissioned Rayls Private Networks. This is a vendor status statement; it is not independent audit or deployment evidence.
+- **F-022 — Sovereign DvP verifier source:** the pinned `rayls-sovereign-contracts` main commit `ed8863885c8ed5d5d317d47a34c063907192687a` contains Enygma DvP JoinSplit and ERC-721 ownership Groth16 verifier contracts using BN254-specific parameters and the EVM pairing precompile at `0x08`. The accompanying Enygma introduction names gnark v0.14.0, Groth16 and BN254. This pinned source predates the Ethereum Foundation warning and is not deployed-bytecode parity.
+- **F-023 — Sovereign proof API and setup source:** the public `rayls-sovereign-gnark-api` main commit checked on 2026-12-24 is `be20e7fb1fcbafccbc5450d0b5900e27c2e53788`, dated 2026-10-15. Production circuit compilation uses `ecc.BN254.ScalarField()`; the ceremony manifest records `curve: bn254`, epoch 2, gnark v0.14.0 and 18 circuits. It records two Phase 2 contributions in the latest listed release. The setup command explicitly labels single-party setup outputs as development/testing keys and points production keys to the ceremony. The manifest was inspected but not independently replay-verified; deployment parity is unknown.
+- **F-024 — Announced replacement direction:** in its 2026-12-11 AMA recap, Rayls described a planned post-quantum ZK scheme as mostly hash-based and STARK-like, without naming the scheme. It said the work was in audit and the Enygma Public mainnet launch had been delayed by the move away from Groth16/BN254. This is roadmap information, not implementation evidence; the Public mainnet statement should not be projected onto Enygma Sovereign.
+- **Bounded public-repository search:** the supplied Phase 2 capture contains 382 Enygma PR records and 17 Sovereign-contract PR records. It shows six Enygma commits reachable from captured refs after 2026-12-06, all dependency updates, and no Sovereign-contract commits in that window. The public Enygma proof API main repository was checked separately and had no commits after 2026-12-06. No public migration implementation was identified in these captured sources. This does not exclude a private branch, internal release, separate repository, or deployed change.
+
 ## Evidence and provenance
 
 - Official documentation: `S-RAY-003` through `S-RAY-007`.
 - Enygma Public DvP pilot announcement and BN254 disclosure: `S-RAY-010`.
 - Enygma DvP proof-system source code: `S-RAY-011`.
+- Current BN254 status and migration statement: `S-RAY-012` and `S-RAY-013`.
+- Sovereign DvP verifier contracts: `S-RAY-014`.
+- Sovereign proof API and trusted-setup implementation: `S-RAY-015`.
 - Ethereum Foundation BN254 security advisory: `S-EF-001`.
 - Enygma DvP Solidity source: `S-RAY-008`, commit `ed8863885c8ed5d5d317d47a34c063907192687a`.
 - Relayer source: `S-RAY-009`, commit `b01b427de4cfc2ac66e75eba0d5070b73a3b137c`.
@@ -50,7 +61,8 @@ This review concerns Enygma Sovereign and private cross-chain DvP. Enygma Public
 ## Remaining verification scope
 
 - Independently execute or trace a reproducible Enygma Private Network DvP transaction and record network, chain ID, contract addresses, transaction hash, block, procedure and results.
-- Verify the exact BN254 verifier and proof-system versions deployed for Enygma Sovereign Private Network versus Enygma Public; compare deployed bytecode and verification keys with the pinned source.
-- Verify the status and code/deployment of Rayls' stated migration away from BN254. The latest public Enygma main commit checked (2026-12-05) still contains BN254 DvP setup/verifier code; do not infer post-warning migration completion from the announcement alone.
+- Verify whether Rayls' announced migration has landed in a later public commit, release, private branch, or deployment. The latest public Enygma source commit checked (2026-12-05), Sovereign contracts commit (2026-10-15), and Sovereign proof API commit (2026-10-15) still use BN254; no post-warning implementation was identified in the captured public sources.
+- Identify the exact replacement proof system and audit scope; the AMA recap describes a mostly hash-based/STARK-like direction but does not name the scheme.
+- Verify the exact proof/verifier/key versions deployed separately for Enygma Public and Enygma Sovereign; compare deployed bytecode and verification keys with the pinned source. The ceremony manifest was not independently replay-verified.
 - Validate deployed Hub contract addresses/versions against the pinned source.
 - Continue deployment-specific review of governance/audit API exposure and access control before making claims beyond the documented operator view-key model.
