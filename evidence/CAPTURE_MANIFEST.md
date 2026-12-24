@@ -90,3 +90,17 @@ No target production network RPC, chain ID, deployment registry address, actual 
 - Cross-project synthesis: `comparison/COMPARISON_TABLE.md`.
 
 The original archive remains the raw first-pass evidence bundle supplied in this conversation. The repository files under `evidence/*/raw/` preserve immutable source pointers, source locations, blob SHAs and the archive checksum. They are not represented as full source-file snapshots unless explicitly stated.
+
+
+## Phase 3 local demo runtime execution — 2026-12-24
+
+A read-only verifier lookup was executed against the local full-demo PNH created by Rayls CLI, not against a named production Private Network.
+
+- PNH chain ID: 1337; report block: 1977; block hash: `0x86f3188010319b0686e27d4facd2ecbcfa8802e0276d1ab9ac08e4b15f7a762d`.
+- Registry -> Dvp -> DvpVerifierAggregator -> three verifier proxies -> three implementation references were resolved. The script reports no private key use and zero transactions.
+- Runtime report: `evidence/phase-3/raw/local-demo-runtime-report.json`.
+- Nine source files compared between pinned checkout and the running contracts container; six matched and three verifier implementation files differed. Checksums: `evidence/phase-3/raw/local-demo-source-checksums.txt`.
+- Derived analysis and caveats: `evidence/phase-3/LOCAL_DEMO_RUNTIME_AUDIT.md`.
+- Local contracts image digest: `sha256:2d11c35434cbea4e5ae606c04f91fbe7518b71c5c65973a429d466291a3b879d`; image revision/version labels were empty.
+- All seven runtime bytecode hashes compared by the script differed from the pinned-build artifacts. The mismatch cause remains OPEN; three source implementation files also differ from the pinned checkout.
+- **Boundary:** local demo only. No DvP transaction was executed, and no production Private Network RPC or deployed bytecode was verified. The raw terminal prompt/account identifier was not copied into repository files; the retained evidence omits RPC credentials and private keys.
