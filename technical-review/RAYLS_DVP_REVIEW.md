@@ -27,12 +27,14 @@ This review concerns Enygma Sovereign and private cross-chain DvP. Enygma Public
 ## Cryptographic disclosure requiring scope verification
 
 - **F-019 — BN254 dependency and migration note:** Rayls' 2026-12-07 editorial note says Enygma's zero-knowledge proofs currently run on BN254 and that it is moving the proofs off BN254 after the Ethereum Foundation's 2026-12-06 security warning. The Foundation's warning says BN254 should be treated as insecure, including against classical attackers.
+- **F-020 — Pinned DvP source-code confirmation:** the latest public Enygma main head checked on 2026-12-24 was commit a2f3930b574609e384463b1510ef6755fcc4de03 (committed 2026-12-05). At this commit, source_of_true.md says DvP Initiator, DvP Destination, Payment and Auditor circuits use Groth16 over BN254; setup.go compiles the Initiator and Destination circuits with ecc.BN254.ScalarField(); and GenericGroth16Verifier.sol uses the BN254 scalar-field modulus and pairing precompile. This is stronger than a general vendor statement, but remains a pinned source observation, not deployment parity.
 - This is a verified vendor disclosure and public cryptographic advisory, not proof that a specific live private-network deployment is exploitable. Exact verifier/version coverage across Enygma Public and Enygma Sovereign, and whether the migration has completed, remain unverified.
 
 ## Evidence and provenance
 
 - Official documentation: `S-RAY-003` through `S-RAY-007`.
 - Enygma Public DvP pilot announcement and BN254 disclosure: `S-RAY-010`.
+- Enygma DvP proof-system source code: `S-RAY-011`.
 - Ethereum Foundation BN254 security advisory: `S-EF-001`.
 - Enygma DvP Solidity source: `S-RAY-008`, commit `ed8863885c8ed5d5d317d47a34c063907192687a`.
 - Relayer source: `S-RAY-009`, commit `b01b427de4cfc2ac66e75eba0d5070b73a3b137c`.
@@ -48,6 +50,7 @@ This review concerns Enygma Sovereign and private cross-chain DvP. Enygma Public
 ## Remaining verification scope
 
 - Independently execute or trace a reproducible Enygma Private Network DvP transaction and record network, chain ID, contract addresses, transaction hash, block, procedure and results.
-- Verify the exact BN254 verifier and proof-system versions deployed for Enygma Sovereign Private Network versus Enygma Public, and verify the status and code/deployment of Rayls' stated migration away from BN254.
+- Verify the exact BN254 verifier and proof-system versions deployed for Enygma Sovereign Private Network versus Enygma Public; compare deployed bytecode and verification keys with the pinned source.
+- Verify the status and code/deployment of Rayls' stated migration away from BN254. The latest public Enygma main commit checked (2026-12-05) still contains BN254 DvP setup/verifier code; do not infer post-warning migration completion from the announcement alone.
 - Validate deployed Hub contract addresses/versions against the pinned source.
 - Continue deployment-specific review of governance/audit API exposure and access control before making claims beyond the documented operator view-key model.
