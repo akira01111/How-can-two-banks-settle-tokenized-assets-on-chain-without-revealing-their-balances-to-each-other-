@@ -10,6 +10,14 @@
 - Search failures caused by GitHub Code Search API rate limits are acquisition errors, not evidence that a repository or feature is absent.
 - Corda documentation `curl` HTTP 403 was a fetch restriction. The official Corda 5.2 documentation pages were reviewed separately through the browser.
 
+## Supplemental primary-source review
+
+The following primary sources were reviewed directly in the browser on 2026-12-24 and registered as derived source records. Their full page bodies were not part of the original first-pass-raw-bundle.tar.gz capture; the source URLs and precise scope are recorded in research/SOURCE_REGISTER.csv. Do not describe these as locally archived raw snapshots unless a later capture is added.
+
+- Corda 5.2 CorDapp tutorial: https://docs.r3.com/en/platform/corda/5.2/developing-applications/basic-cordapp.html, plus its flows.html and contract.html pages.
+- Rayls Enygma Public DvP testnet announcement: https://www.rayls.com/blog/rayls-enygma-dvp-testnet (published 2026-11-27; editorial note 2026-12-07).
+- Ethereum Foundation BN254 warning: https://blog.ethereum.org/en/2026/12/06/bn254-security-warning (published 2026-12-06).
+
 ## Repository snapshots recorded by the first pass
 
 | Repository | Branch | Commit | Commit date |
