@@ -1,0 +1,41 @@
+# Local demo source comparison checksums
+# Compared by the user on 2026-12-24 with sha256sum and cmp.
+# Left = pinned checkout at ed8863885c8ed5d5d317d47a34c063907192687a
+# Right = source copied from contracts-contracts-1:/parfin/rayls-privacy-contracts
+# These are file SHA-256 values, not deployed runtime bytecode hashes.
+
+MATCH  src/rayls-protocol/Enygma/Enygma-DVP/Dvp.sol
+  checkout  7cf2fa63947e3ccdcdceb67ad85dfd295db07f1dba2bcf31614742e2712d4bf9
+  image     7cf2fa63947e3ccdcdceb67ad85dfd295db07f1dba2bcf31614742e2712d4bf9
+
+MATCH  src/rayls-protocol/Enygma/Enygma-DVP/DvpVerifierAggregator.sol
+  checkout  c3d1aac2ed28bdbb410a1ec882acc7ed26e52e0a9515460bfbdb9e73e8477bfd
+  image     c3d1aac2ed28bdbb410a1ec882acc7ed26e52e0a9515460bfbdb9e73e8477bfd
+
+MATCH  src/rayls-protocol/Enygma/Enygma-DVP/EnygmaJoinSplitVerifierProxy.sol
+  checkout  e4da481faa6a5bd7676d3d0156f3d27109cbf1141bcb80514673b88f8ade584e
+  image     e4da481faa6a5bd7676d3d0156f3d27109cbf1141bcb80514673b88f8ade584e
+
+DIFF   src/rayls-protocol/Enygma/Enygma-DVP/EnygmaJoinSplitVerifier.sol
+  checkout  78c3f703600f3080856e3842b4509c9f4e5417fc24acd1114eab5bdfe43fc172
+  image     395d9d815296659a3bd8576383d0e427925d150f297bbc73b9df34e2a01e5212
+
+MATCH  src/rayls-protocol/Enygma/Enygma-DVP/Erc721OwnershipVerifierProxy.sol
+  checkout  4776db38ae1c24938cfc08c73e5957edc1b2e848ec5a35704a8058cb5afe11ec
+  image     4776db38ae1c24938cfc08c73e5957edc1b2e848ec5a35704a8058cb5afe11ec
+
+DIFF   src/rayls-protocol/Enygma/Enygma-DVP/Erc721OwnershipVerifier.sol
+  checkout  248b15090f3f7e106489afb4463dbcbf7353ee5eeed8fa8e311f2ff453ea7c9d
+  image     961d745be78fa345f21f9070f56e7e3d9b0b3104033e52a4dd9ca07439ac8bfc
+
+MATCH  src/rayls-protocol/Enygma/Enygma-DVP/Erc1155JoinSplitVerifierProxy.sol
+  checkout  8f35d3540c73ebddad012fbfe198d25f6e9c24c4a26136baf177b2de403923cd
+  image     8f35d3540c73ebddad012fbfe198d25f6e9c24c4a26136baf177b2de403923cd
+
+DIFF   src/rayls-protocol/Enygma/Enygma-DVP/Erc1155JoinSplitVerifier.sol
+  checkout  307c76631f168b1bd16e954dd58f93ec6cb8ec4e442602f08958c370adac62db
+  image     8c23301538081f782bbdfac8e4b7eff7708d8d65444983b717781ea05df6b53b
+
+MATCH  src/rayls-protocol/DeploymentProxyRegistry/DeploymentProxyRegistryV1.sol
+  checkout  543684225bec6201831032b1c336ea1c9f16656154a0ae6b1ea92cab7582d070
+  image     543684225bec6201831032b1c336ea1c9f16656154a0ae6b1ea92cab7582d070
