@@ -58,11 +58,22 @@ This review concerns Enygma Sovereign and private cross-chain DvP. Enygma Public
 4. The single-chain `src/dvp/DvpSettlement.sol` contract is not used as evidence for Enygma private cross-chain DvP; the reviewed flow is `src/rayls-protocol/Enygma/Enygma-DVP/Dvp.sol`.
 5. Source inspection proves the documented code path, not that a live deployment or runtime transaction was executed.
 
+## Sovereign verifier deployment lookup and runtime boundary
+
+- **F-025 — Per-network deployment address path:** the current official architecture describes a separate Private Network Hub for each Rayls Private Network. The Hub's `DeploymentProxyRegistryV1` is the address book; the pinned source implements `getContract(name)` and `getAllContracts()`. The Hub deployment task registers `Dvp` in that registry.
+- The pinned `Dvp` source exposes `verifierContractAddress()`, which returns the `DvpVerifierAggregator` address set by `initializeDvp`. The deployment task initializes that aggregator with three proxy addresses: Enygma JoinSplit, ERC-721 ownership and ERC-1155 JoinSplit. Each proxy forwards to a separately deployed verifier implementation.
+- The actual runtime lookup chain is therefore: target network's PNH RPC + its `PNH_DEPLOYMENT_PROXY_REGISTRY` → registry `Dvp` address → `Dvp.verifierContractAddress()` → aggregator's three verifier proxy references → each proxy's verifier implementation reference → runtime code and code hash.
+- The DvP verifier references are private storage fields, not public getters. In the reviewed contracts, `RaylsAccessManaged` keeps its authority in an ERC-7201 namespaced slot, leaving the aggregator's declared addresses and each proxy's `verifierAddress` as ordinary Solidity storage. A runtime script can read those slots using `eth_getStorageAt`; the exact slot map must still be checked against the deployed contract version before interpreting it.
+- **Important distinction:** the separate `raylsnetwork/Enygma` research repository contains a `GenericGroth16Verifier.sol`, but the pinned Sovereign PNH deployment task wires a `DvpVerifierAggregator` plus three specialised verifier contracts and proxies. Do not treat the research-repository GenericGroth16Verifier as the deployed Sovereign DvP verifier address or implementation.
+- The `0x4807…` value in `.env.example-local` is a local-development example paired with `http://private-hub:3445`, not a production address. No target-network RPC, chain ID, registry address, verifier addresses or runtime code hashes were available in this review.
+
 ## Remaining verification scope
 
 - Independently execute or trace a reproducible Enygma Private Network DvP transaction and record network, chain ID, contract addresses, transaction hash, block, procedure and results.
 - Verify whether Rayls' announced migration has landed in a later public commit, release, private branch, or deployment. The latest public Enygma source commit checked (2026-12-05), Sovereign contracts commit (2026-10-15), and Sovereign proof API commit (2026-10-15) still use BN254; no post-warning implementation was identified in the captured public sources.
 - Identify the exact replacement proof system and audit scope; the AMA recap describes a mostly hash-based/STARK-like direction but does not name the scheme.
 - Verify the exact proof/verifier/key versions deployed separately for Enygma Public and Enygma Sovereign; compare deployed bytecode and verification keys with the pinned source. The ceremony manifest was not independently replay-verified.
-- Validate deployed Hub contract addresses/versions against the pinned source.
+- Obtain an authorised read-only RPC connection to one specific Enygma Sovereign Private Network Hub and its deployment-registry address; record chain ID, block number, registry code hash and registry results.
+- Resolve the registered Dvp, call `verifierContractAddress()`, then identify the three proxy and implementation addresses from the aggregator/proxy storage; record each runtime bytecode hash.
+- Compare the deployed runtime code to artifacts compiled from the exact pinned commit and compiler settings; separately verify the proof API/circuit version and corresponding verification keys. Do not treat the local .env example address as production evidence.
 - Continue deployment-specific review of governance/audit API exposure and access control before making claims beyond the documented operator view-key model.
