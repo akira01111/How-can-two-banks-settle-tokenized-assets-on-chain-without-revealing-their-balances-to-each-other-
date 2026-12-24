@@ -37,8 +37,14 @@ This file tracks unresolved questions. Do not convert an open question into a fa
 - [x] Verify documented DvP-specific auditor boundary: DvP-specific auditors are listed as unavailable. This does not resolve all deployment-level audit/API access questions.
 - [ ] Execute a reproducible Enygma Private Network DvP transaction and record exactly what it establishes.
 - [x] Verify from Rayls' pinned public Enygma source that the DvP Initiator and Destination circuits and Solidity Groth16 verifier use BN254 at the 2026-12-05 main-branch commit (F-020).
-- [ ] Verify whether the post-2026-12-06 migration away from BN254 has been implemented in a later public commit or release; the latest main head checked on 2026-12-24 still contained BN254 DvP code.
-- [ ] Verify exact verifier/version coverage and deployed-bytecode parity separately for Enygma Public and Enygma Sovereign Private Network; do not infer production deployment exposure from the public source snapshot.
+- [x] Verify Rayls' 2026-12-23 guide states both Enygma Public and Enygma Sovereign still use Groth16/BN254, with migration under audit (F-021).
+- [x] Inspect the pinned Sovereign contracts source for BN254 DvP verifiers and pairing-precompile use (F-022).
+- [x] Inspect the public Sovereign proof API source: circuit compilation remains BN254 and the ceremony manifest records BN254 (F-023).
+- [x] Record Rayls' stated post-quantum proof direction as mostly hash-based/STARK-like but unnamed and not yet implementation evidence (F-024).
+- [ ] Verify whether the post-warning migration has been implemented in a later public commit, release, private branch or deployment. The available pinned public snapshots and captured PRs do not show an implementation.
+- [ ] Identify the final replacement proof system and the scope/results of the stated audit.
+- [ ] Verify exact verifier/version coverage and deployed-bytecode/key parity separately for Enygma Public and Enygma Sovereign Private Network; do not infer production deployment exposure from public source snapshots.
+- [ ] Independently replay the Sovereign proof API ceremony manifest and verify contribution transcripts, signatures, beacon records and released keys; manifest fields alone do not prove the trust assumptions were met.
 - [x] Record the distinction between Enygma Sovereign and Enygma Public; the latter is a separate testnet edition and must be called a testnet pilot.
 
 ## Closure rule
