@@ -28,6 +28,20 @@ Access date: 2026-12-24.
 - Blob SHA: `1038e6d4504a1762e9a02a618ae5112393d3a15d`
 - Immutable source: https://github.com/raylsnetwork/rayls-sovereign-relayer/blob/b01b427de4cfc2ac66e75eba0d5070b73a3b137c/types/dvp.go
 
+## Enygma DvP proof-system source
+
+- Repository: `raylsnetwork/Enygma`
+- Commit: `a2f3930b574609e384463b1510ef6755fcc4de03` (main head checked 2026-12-24; committed 2026-12-05)
+- Design document: `source_of_true.md`, lines 92-129, blob SHA `727f4665d8ad5deaecc1f4308f15e0467840723b`
+- DvP circuit setup: `enygma_dvp/gnark_circuits/scripts/setup.go`, lines 45-82, blob SHA `e2edd643d67119fb05fe0d3d7141d6f26a56233b`
+- Solidity verifier: `enygma_dvp/contracts/core/contracts/GenericGroth16Verifier.sol`, lines 10-12 and 118-124, blob SHA `e6051d5342afdb63df652841ba70e07097e86c66`
+- Proof API: `enygma_dvp/docs/proof-api.md`, lines 1-5, blob SHA `de8a905c737660f97992d2a9ed993560c524e052`
+- Immutable design source: https://github.com/raylsnetwork/Enygma/blob/a2f3930b574609e384463b1510ef6755fcc4de03/source_of_true.md
+- Immutable setup source: https://github.com/raylsnetwork/Enygma/blob/a2f3930b574609e384463b1510ef6755fcc4de03/enygma_dvp/gnark_circuits/scripts/setup.go
+- Immutable verifier source: https://github.com/raylsnetwork/Enygma/blob/a2f3930b574609e384463b1510ef6755fcc4de03/enygma_dvp/contracts/core/contracts/GenericGroth16Verifier.sol
+
+Static source observation only. This does not establish bytecode/verifier parity with any deployed Enygma Public or Enygma Sovereign environment.
+
 ## Official documentation captures
 
 | Document | URL | Captured SHA-256 / date |
