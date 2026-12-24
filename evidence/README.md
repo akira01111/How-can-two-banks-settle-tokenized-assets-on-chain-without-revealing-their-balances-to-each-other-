@@ -2,11 +2,20 @@
 
 Store evidence artifacts by project and preserve their provenance.
 
-## Folder rules
+## Structure
 
-- `canton/`: Canton documentation captures, transaction-flow notes, and reproducible artifacts.
-- `corda/`: Corda documentation captures, flow/notary notes, and reproducible artifacts.
-- `rayls/`: Rayls source snapshots, contract references, testnet records, and verification outputs.
+- `CAPTURE_MANIFEST.md`: first-pass archive checksum, repository commits, and document hashes.
+- `canton/raw/`: immutable source pointers, document capture reference, exact file/line ranges and blob SHAs.
+- `corda/raw/`: official Corda 5.2 documentation pointers, version, sections and access limitations.
+- `rayls/raw/`: pinned Solidity/relayer source pointers and downloaded documentation checksums.
+- `evidence/<project>/README.md`: review state and evidence boundary.
+
+## Raw versus derived evidence
+
+- **Raw evidence** is the original capture or immutable source pointer with upstream URL, access date, version/commit, file path, line range and hash where available.
+- **Derived analysis** belongs in `technical-review/` and `comparison/`; cite Finding IDs and Source IDs.
+- The first-pass archive remains the user-supplied raw bundle identified by SHA-256 in `CAPTURE_MANIFEST.md`. The repository does not claim a source-pointer index is a full repository snapshot.
+- A documentation observation is not a code observation; neither is a runtime test.
 
 ## Required metadata
 
