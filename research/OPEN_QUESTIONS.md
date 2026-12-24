@@ -44,6 +44,10 @@ This file tracks unresolved questions. Do not convert an open question into a fa
 - [ ] Verify whether the post-warning migration has been implemented in a later public commit, release, private branch or deployment. The available pinned public snapshots and captured PRs do not show an implementation.
 - [ ] Identify the final replacement proof system and the scope/results of the stated audit.
 - [ ] Verify exact verifier/version coverage and deployed-bytecode/key parity separately for Enygma Public and Enygma Sovereign Private Network; do not infer production deployment exposure from public source snapshots.
+- [ ] Obtain an authorised read-only RPC endpoint and DeploymentProxyRegistry address for one named Enygma Sovereign Private Network. Record chain ID, block number, registry address/code hash, and the registered Dvp address.
+- [ ] Query `Dvp.verifierContractAddress()`, resolve the DvpVerifierAggregator's Enygma JoinSplit, ERC-721 and ERC-1155 proxy addresses, then resolve each proxy's implementation address from the correct storage layout. Record runtime code hashes.
+- [ ] Compare deployed verifier runtime bytecode with build artifacts from the exact source commit/compiler settings and tie the verifier constants/key to the matching circuit and Proofs API release.
+- [ ] Do not use the local `.env.example-local` registry address as a production address, and do not treat the separate research-repository `GenericGroth16Verifier.sol` as the Sovereign PNH deployment path.
 - [ ] Independently replay the Sovereign proof API ceremony manifest and verify contribution transcripts, signatures, beacon records and released keys; manifest fields alone do not prove the trust assumptions were met.
 - [x] Record the distinction between Enygma Sovereign and Enygma Public; the latter is a separate testnet edition and must be called a testnet pilot.
 
