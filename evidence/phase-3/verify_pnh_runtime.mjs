@@ -19,7 +19,6 @@ import {
   JsonRpcProvider,
   getAddress,
   keccak256,
-  toQuantity,
   ZeroAddress,
 } from "ethers";
 import { execFileSync } from "node:child_process";
