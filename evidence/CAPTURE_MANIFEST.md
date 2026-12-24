@@ -19,6 +19,28 @@ The following primary sources were reviewed directly in the browser on 2026-12-2
 - Ethereum Foundation BN254 warning: https://blog.ethereum.org/en/2026/12/06/bn254-security-warning (published 2026-12-06).
 - Rayls Enygma source repository at commit `a2f3930b574609e384463b1510ef6755fcc4de03` (main head checked 2026-12-24; committed 2026-12-05), including pinned DvP setup/verifier files and blob SHAs recorded in `evidence/rayls/raw/source-pointers.md`.
 
+## Phase 2 Rayls BN254 evidence archive — user-supplied capture
+
+- Archive: `phase-2-rayls-bn254.tar.gz`
+- SHA-256: `4d95556742aa35a3301e54f7eff41b288da32864ba5aeb658945c031b28b74c0`
+- Size: 876,707 bytes
+- Inspected: 2026-12-24; tar extraction succeeded.
+- Contents include Enygma and Sovereign-contracts commit/branch metadata, GitHub CLI PR JSONL, crypto-search output, selected source files and empty stderr logs.
+- Coverage: 382 Enygma PR records, 17 Sovereign-contracts PR records, 299 Enygma branch refs, 7 contracts branch refs, 6 Enygma commits reachable from captured refs after 2026-12-06, and 0 contracts commits in that window.
+- The six Enygma commit records are dependency updates; the capture shows no post-warning implementation of the announced BN254 migration. This is a bounded public-ref/PR search, not proof that no private branch, internal release, other repository or deployed change exists.
+- The bundled `metadata/SHA256SUMS.txt` self-check is invalid: it hashes itself while the shell redirection has it empty. All other 21 extracted files pass the detached corrected checksum list at `evidence/phase-2/SHA256SUMS.detached.txt`.
+- Archive audit and limits: `evidence/phase-2/PHASE2_AUDIT.md`.
+- **Storage boundary:** the original Phase 2 binary archive was uploaded and audited in this conversation, but is not stored as a binary file in this repository. Only its SHA-256, corrected detached checksums and audit are committed here. Do not describe the archive bytes themselves as committed.
+- A text scan of the uploaded archive found no literal secondary-account identifier.
+
+## Supplemental Rayls primary sources reviewed 2026-12-24
+
+- Current Onchain Privacy guide: https://www.rayls.com/learn/onchain-privacy (last updated 2026-12-23); records the vendor's current BN254 status for both Enygma editions and migration-under-audit statement.
+- Rayls AMA recap: https://www.rayls.com/blog/quantum-ai-privacy-ama-recap (published 2026-12-11); records the unnamed hash-based/STARK-like post-quantum proof direction and Public mainnet timing statement.
+- Sovereign contracts source: `raylsnetwork/rayls-sovereign-contracts` commit `ed8863885c8ed5d5d317d47a34c063907192687a`.
+- Sovereign proof API and ceremony source: `raylsnetwork/rayls-sovereign-gnark-api` commit `be20e7fb1fcbafccbc5450d0b5900e27c2e53788`.
+- Immutable file pointers and blob SHAs: `evidence/rayls/raw/source-pointers.md`.
+
 ## Repository snapshots recorded by the first pass
 
 | Repository | Branch | Commit | Commit date |
