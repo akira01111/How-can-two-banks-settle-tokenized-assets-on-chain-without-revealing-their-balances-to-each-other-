@@ -77,3 +77,11 @@ Compare equivalent properties and identify where architectures are not directly 
 ## 8. Reproducibility
 
 For code review, record repository URL, commit SHA, file path, line range, tool/version, and review date. For runtime tests, record network, chain ID, contract address, transaction hash, block, test procedure, and observed result. Never publish secrets, private keys, credentials, or confidential institutional data.
+
+## 9. Finding status and evidence storage
+
+- **VERIFIED** means the claim has been checked against the recorded primary source, exact source location, version/commit where applicable, and review date. It does not imply a runtime test, production deployment, independent security audit, or legal assurance unless the evidence class explicitly says so.
+- **OPEN** is reserved for a claim that still needs evidence. Do not put an unresolved claim into the verified findings register.
+- Evidence class and finding status are separate: for example, a VERIFIED finding may be a DOCUMENTATION_OBSERVATION or SOURCE_CODE_OBSERVATION, not a RUNTIME_OBSERVATION.
+- Keep raw source captures and provenance in `evidence/<project>/raw/`. Keep interpretation, limitations, and cross-source synthesis in `technical-review/` and `comparison/`.
+- For a source excerpt, preserve its upstream URL, immutable commit or documentation version, original file path, exact line range, blob SHA where available, access date, and an explicit statement of what the excerpt does not prove.
