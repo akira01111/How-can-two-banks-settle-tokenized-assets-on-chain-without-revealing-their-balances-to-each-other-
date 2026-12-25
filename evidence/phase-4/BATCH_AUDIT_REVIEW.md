@@ -1,3 +1,23 @@
+
+
+## Contracts image source fingerprint — pre-fix implementation found
+
+The user extracted `src/rayls-protocol/Enygma/Enygma-Payments/EnygmaDvpIntegration.sol` from the cached Contracts image:
+
+`public.ecr.aws/w0k9o1t3/rayls-demo/rayls-contracts@sha256:2d11c35434cbea4e5ae606c04f91fbe7518b71c5c65973a429d466291a3b879d`
+
+The extraction was performed with `docker create` plus `docker cp`; the container was not started.
+
+| Check | Result |
+|---|---|
+| Extracted Git blob SHA | `ea21d62150152ecbd28d8f53a27352b511c64017` |
+| Public pre-fix Contracts commit 92dc71a blob | `ea21d62150152ecbd28d8f53a27352b511c64017` |
+| Public fixed Contracts commit ed886388 blob | `ce37ba405583196d9b31f7166f59eced2f5019dd` |
+| Extracted file SHA-256 | `a6e21963727356eb9866c9d2cf6418a906f53821f6e0c0e9f8ccd52a98aed43a` |
+| `_checkPaymentBinding` / `PaymentCommitmentMismatch` / `transaction.commitments` grep | No matches |
+
+This is an exact source-content match to the pre-fix EnygmaDvpIntegration source, not just a matching tag or commit message. It demonstrates the cached image contains that historical implementation. It does **not** demonstrate that the image was running, that the earlier local PNH deployment container completed Enygma system deployment, or that a deployed PNH has an integration contract with this implementation. The deployment-exposure question remains OPEN. See F-033 and S-RAY-024.
+
 # Phase 4 — five-repository batch review and Enygma withdraw-credit binding
 
 **Review date:** 2026-12-25  
