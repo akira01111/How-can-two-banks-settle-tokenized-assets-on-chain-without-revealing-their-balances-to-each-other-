@@ -89,3 +89,14 @@ The public `rayls-sovereign-gnark-api` snapshot `be20e7fb1fcbafccbc5450d0b5900e2
 **Interpretation:** the local container's three divergent verifier sources are not unexplained arbitrary content: they are exact matches to the earlier public source revision, before the later public verifying-key change. This does not identify the full contracts image source commit, prove that deployed runtime bytecode equals the earlier commit's build, or establish whether the running Proofs API uses matching old proving keys or newer epoch-2 release-v2 keys. A prover/verifier key-version mismatch remains a compatibility question, not a demonstrated exploit or production issue.
 
 Evidence: finding F-029; source S-RAY-019; local source hashes in `raw/local-demo-source-checksums.txt`; public commits linked in the Source Register.
+
+## Working hypothesis for the aggregator/proxy raw-hash mismatches — NOT YET VERIFIED
+
+The four aggregator/proxy contracts have source files that matched the pinned checkout in the earlier nine-file comparison, but their strict runtime hashes differed. The public source dependency changes now provide a concrete metadata-only hypothesis:
+
+- `DvpVerifierAggregator.sol` directly imports `IDvp.sol`. In commit `ed886388`, the only change in `IDvp.sol` is a NatSpec documentation block above `withdrawEnygma`; the interface signature itself is unchanged.
+- Each specialised verifier proxy imports its matching verifier implementation contract. The three imported verifier implementations changed generated `uint256 constant` verification-key coordinates in `ed886388`.
+- Solidity's deployed bytecode normally appends a CBOR metadata trailer. Changes in imported source files can change that trailer even when the aggregator/proxy executable opcode body is unchanged.
+- The directly inspected aggregator and proxy source files use ordinary storage variables for verifier addresses; no `immutable` declaration was found in those four source files.
+
+Therefore a raw runtime hash mismatch for the aggregator and proxies may be caused by compiler metadata rather than an executable-code difference. This is a hypothesis only. It will be tested by the added `matches_without_solidity_metadata` fields in the updated read-only script. A normalised match will establish executable-bytecode-body equality for those contracts, not complete build/source provenance.
