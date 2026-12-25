@@ -71,16 +71,63 @@ function artifactFile(sourcePath, contractName) {
   );
 }
 
+// Solidity appends a CBOR metadata map and a two-byte big-endian length
+// to deployed bytecode by default. Source-only changes in imported files can
+// therefore change a strict runtime hash while leaving executable opcodes
+// unchanged. Strip only a recognisable Solidity CBOR trailer; keep raw hashes
+// above so both exact and metadata-normalised comparisons remain available.
+function stripSolidityMetadata(bytecode) {
+  if (typeof bytecode !== "string" || !/^0x(?:[0-9a-f]{2})+$/i.test(bytecode)) {
+    return { bytecode, metadata_bytes: 0, stripped: false };
+  }
+
+  const body = bytecode.slice(2).toLowerCase();
+  if (body.length < 12) return { bytecode, metadata_bytes: 0, stripped: false };
+
+  const metadataLength = Number.parseInt(body.slice(-4), 16);
+  const metadataStart = body.length - 4 - metadataLength * 2;
+  if (!Number.isInteger(metadataLength) || metadataLength < 5 || metadataStart < 0) {
+    return { bytecode, metadata_bytes: 0, stripped: false };
+  }
+
+  const cbor = body.slice(metadataStart, -4);
+  const firstByte = Number.parseInt(cbor.slice(0, 2), 16);
+  const isCborMap = Number.isInteger(firstByte) && (firstByte >> 5) === 5;
+  const hasSolcKey = cbor.includes("736f6c63");
+  if (!isCborMap || !hasSolcKey) {
+    return { bytecode, metadata_bytes: 0, stripped: false };
+  }
+
+  return {
+    bytecode: `0x${body.slice(0, metadataStart)}`,
+    metadata_bytes: metadataLength + 2,
+    stripped: true,
+  };
+}
+
 async function readArtifactHash(sourcePath, contractName) {
   const file = artifactFile(sourcePath, contractName);
   try {
     const artifact = JSON.parse(await readFile(file, "utf8"));
     if (!artifact.deployedBytecode || artifact.deployedBytecode === "0x") {
-      return { artifact: file, hash: null, error: "No deployedBytecode in artifact" };
+      return {
+        artifact: file, hash: null, body_hash: null, metadata_bytes: 0,
+        error: "No deployedBytecode in artifact",
+      };
     }
-    return { artifact: file, hash: keccak256(artifact.deployedBytecode), error: null };
+    const normalized = stripSolidityMetadata(artifact.deployedBytecode);
+    return {
+      artifact: file,
+      hash: keccak256(artifact.deployedBytecode),
+      body_hash: keccak256(normalized.bytecode),
+      metadata_bytes: normalized.metadata_bytes,
+      error: null,
+    };
   } catch (error) {
-    return { artifact: file, hash: null, error: "Artifact missing; run npx hardhat compile" };
+    return {
+      artifact: file, hash: null, body_hash: null, metadata_bytes: 0,
+      error: "Artifact missing; run npx hardhat compile",
+    };
   }
 }
 
@@ -89,19 +136,30 @@ async function getRuntime(provider, address, blockNumber, label, sourcePath, con
   if (!code || code === "0x") {
     throw new Error(`${label} has no runtime bytecode at the selected block`);
   }
-  const actualHash = keccak256(code);
+  const normalized = stripSolidityMetadata(code);
   const expected = sourcePath && contractName
     ? await readArtifactHash(sourcePath, contractName)
     : null;
+  const actualHash = keccak256(code);
+  const actualBodyHash = keccak256(normalized.bytecode);
 
   return {
     label,
     address: maskAddress(address),
     runtime_bytes: (code.length - 2) / 2,
     runtime_keccak256: actualHash,
+    runtime_metadata_stripped: normalized.stripped,
+    runtime_metadata_bytes: normalized.metadata_bytes,
+    runtime_without_metadata_bytes: (normalized.bytecode.length - 2) / 2,
+    runtime_without_metadata_keccak256: actualBodyHash,
     artifact: expected?.artifact ?? null,
     artifact_runtime_keccak256: expected?.hash ?? null,
+    artifact_metadata_bytes: expected?.metadata_bytes ?? null,
+    artifact_runtime_without_metadata_keccak256: expected?.body_hash ?? null,
     matches_pinned_build: expected?.hash ? actualHash === expected.hash : null,
+    matches_without_solidity_metadata: expected?.body_hash
+      ? actualBodyHash === expected.body_hash
+      : null,
     artifact_note: expected?.error ?? null,
   };
 }
@@ -223,7 +281,7 @@ async function main() {
     dvp_verifier_aggregator: aggregatorChecks[0],
     verifiers,
     interpretation:
-      "Artifact hash matches confirm runtime bytecode equality to the local pinned build for the checked contracts only. They do not independently identify the running Proofs API image, its proving-key files, or deployed verification-key ceremony provenance.",
+      "Raw artifact hashes require exact runtime-bytecode equality. The additional metadata-normalised hash strips only a recognisable Solidity CBOR metadata trailer; a match there indicates equality of the executable bytecode body, not complete source/compiler provenance. Neither comparison identifies the running Proofs API image, its proving-key files, or deployed verification-key ceremony provenance.",
   };
 
   await mkdir("reports", { recursive: true });
