@@ -61,6 +61,14 @@ This file tracks unresolved questions. Do not convert an open question into a fa
 - [ ] Independently replay the Sovereign proof API ceremony manifest and verify contribution transcripts, signatures, beacon records and released keys; manifest fields alone do not prove the trust assumptions were met.
 - [x] Record the distinction between Enygma Sovereign and Enygma Public; the latter is a separate testnet edition and must be called a testnet pilot.
 
+
+### Phase 4 batch review — withdraw-credit binding and image provenance
+
+- [ ] Inspect the cached Contracts image digest `sha256:2d11c35434cbea4e5ae606c04f91fbe7518b71c5c65973a429d466291a3b879d` for `EnygmaDvpIntegration.sol`; compare its Git blob hash with pre-fix blob `ea21d62150152ecbd28d8f53a27352b511c64017` and fixed blob `ce37ba405583196d9b31f7166f59eced2f5019dd`. A cached image match does not by itself prove the image was running or deployed.
+- [ ] If a local deployment still exists, identify the integration contract address and read-only runtime source/version actually used; do not infer current exposure from cached image metadata.
+- [ ] Identify the source revision and loaded proving-key files for cached Proof API image digest `sha256:794e6742ac61aa080b202dbc8ebe85e8ed92f62f95ded1c5ae39ff005d93f29a`; verify compatibility with the selected withdrawal verifier release.
+- [ ] Runtime metadata-stripped PNH check remains open: batch collection explicitly skipped it, so re-run `verify_pnh_runtime.mjs` on the preserved local stack when its exact source/build prerequisites and local variables are available.
+
 ## Closure rule
 
 Close a question only when supporting evidence is recorded in FINDINGS_REGISTER.csv and SOURCE_REGISTER.csv. If evidence cannot be obtained, retain the item as OPEN and disclose the limitation in the article.
