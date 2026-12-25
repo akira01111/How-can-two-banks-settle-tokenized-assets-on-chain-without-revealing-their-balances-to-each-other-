@@ -114,3 +114,22 @@ A read-only verifier lookup was executed against the local full-demo PNH created
 - This fingerprints the local source files to a pre-key-rotation public revision. It does not identify the contracts image's full source commit or establish which proving-key files the local Proofs API loaded. Runtime bytecode provenance and prover/verifier compatibility remain OPEN.
 - Details: F-029, S-RAY-019, and `evidence/phase-3/LOCAL_DEMO_RUNTIME_AUDIT.md`.
 - Runtime verifier script extended 2026-12-25 to preserve strict raw-bytecode hashes and add Solidity-CBOR-metadata-stripped comparisons. Research repository blob SHA-1: `7c07b27444029669882d09caaf44f040c17d69c4`; commit `551d52b35e9793fe445a290d5eee78662a2fa3ea`. This is a measurement-method improvement only; the updated script has not yet been rerun against the local PNH.
+
+## Phase 5 local PNH EnygmaFactory runtime and event scan — 2026-12-25
+
+**Environment boundary:** local Rayls Private Network Hub only; chain ID `1337`; latest scanned block `18404`. This is not a production-network test.
+
+**Runtime/configuration observation:** the local address registry resolved EnygmaFactory `0x1429859428c0abc9c2c47c8ee9fbaf82cfa0f20f`, integration Creator `0x851356ae760d987e095750cceb3bc6014560891c`, EnygmaRegistry `0xa82ff9afd8f496c3d6ac40e2a0f282e47488cfc9`, and Dvp `0x6f6f570f45833e249e27022648a26f4076f48f78`. Factory immutable `registryAdd()` and `integrationCreatorAdd()` match the registered Registry and Creator addresses. Runtime sizes and hashes are recorded in `evidence/phase-5/PNH_ENYGMA_FACTORY_RUNTIME_CHECK_20261225.md` and finding F-041.
+
+**Event scan:** the Factory `Created(bytes32,address,address,address,address)` and Creator `IntegrationCreated(address,address,bytes32)` topics were scanned over blocks 0–18404 using `evidence/phase-5/scan_pnh_factory_events.mjs`. The scanner reported full coverage, zero terminal range errors and zero matching logs for both event signatures. The derived interpretation and limits are recorded in F-041 and F-042.
+
+**Raw capture custody:** the executing secondary Codespace reported the original JSON artifact at `evidence/phase-5/raw/pnh_factory_event_scan.json`, SHA-256 `305271a9a78eed5d76913499d5b13a15f76f0959f31cc8f78a609a5a03671caf`. The raw JSON bytes have not yet been copied into this repository or independently re-hashed here. Do not describe the raw JSON as committed. The repository currently holds the reproducible scanner and the derived Markdown audit only.
+
+**Source boundary:** the pinned contracts source is `raylsnetwork/rayls-sovereign-contracts` commit `ed8863885c8ed5d5d317d47a34c063907192687a`. Source pointers and file/line locations for EnygmaFactory, DvpIntegrationCreator, EnygmaRegistry and Dvp are in `evidence/rayls/raw/source-pointers.md`; source-based non-enumerability limitation is finding F-042.
+
+**Interpretation boundary:** no successful Enygma creation through the inspected Factory is evidenced by the two scanned event types. Because the Registry mappings require a known `resourceId` and do not expose a full enumeration method, zero logs do not prove that no integration exists through another address/path. No private DvP transaction or production deployment was tested.
+
+**Repository artifacts:**
+- Derived audit: `evidence/phase-5/PNH_ENYGMA_FACTORY_RUNTIME_CHECK_20261225.md` (blob SHA `c4fa93b1ff3a7e53a57db41b470a96666d4553c9`).
+- Reproducible scanner: `evidence/phase-5/scan_pnh_factory_events.mjs` (blob SHA `3503675d1878d9fcaba1774da6dc7d3fc0a12b27`).
+- Findings: F-041 and F-042; sources: S-RAY-030, S-RAY-031 and S-RAY-032.
