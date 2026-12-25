@@ -61,4 +61,4 @@ A follow-up read-only inspection of the local PNH (chain ID 1337) found runtime 
 
 This narrows the remaining runtime question: the presence and correct wiring of the Factory/Creator pair is confirmed on this local demo, but no Enygma creation through those two addresses is evidenced in the scanned history. It does not establish that no integration exists via another address or path. The Registry's `resourceId` mappings are not enumerable, and Dvp exposes no integration-list getter. See F-041/F-042, `evidence/phase-5/PNH_ENYGMA_FACTORY_RUNTIME_CHECK_20261225.md`, and `evidence/phase-5/scan_pnh_factory_events.mjs`.
 
-**Raw evidence custody:** the JSON event-scan artifact is still in the secondary Codespace. Its reported SHA-256 is recorded in the capture manifest and Source Register, but the file bytes have not yet been mirrored into the main repository.
+**Raw evidence custody:** the JSON event-scan artifact is still in the originating Codespaces workspace. Its reported SHA-256 is recorded in the capture manifest and Source Register, but the file bytes have not yet been mirrored into the main repository.
