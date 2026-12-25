@@ -64,6 +64,11 @@ This file tracks unresolved questions. Do not convert an open question into a fa
 
 ### Phase 4 batch review — withdraw-credit binding and image provenance
 
+- [x] Identify the task represented by the Contracts deployment log: it is Privacy Node B, chain ID 12346, not the Private Network Hub task. The deployment partially created AccessManager, DeploymentProxyRegistry and RN independent contracts, then stopped at the PUBLIC_CHAIN_ID guard in Batch 2 before RNEndpoint/RNContractFactory and later PN batches (F-035).
+- [ ] Determine whether a separate local PNH deployment was run and whether its PHASE 2 EnygmaFactory batch completed. The Privacy Node B log cannot answer this because the PNH EnygmaFactory is deployed through the separate private-hub.ts path.
+- [ ] If a local PNH deployment exists, read-only inspect its DeploymentProxyRegistry and EnygmaRegistry to locate EnygmaFactory and any EnygmaDvpIntegration instance. Resolve runtime code/version before claiming deployment exposure.
+
+
 - [x] Establish from pinned PNH deployment source that EnygmaFactory creates EnygmaDvpIntegration, connects it to Dvp and vault ID, registers deposit/withdraw verifiers, and adds the integration to Dvp (F-032).
 - [x] Fingerprint `EnygmaDvpIntegration.sol` in cached Contracts image digest `sha256:2d11c35434cbea4e5ae606c04f91fbe7518b71c5c65973a429d466291a3b879d`: Git blob `ea21d62150152ecbd28d8f53a27352b511c64017`, an exact match to the pre-fix source at `92dc71a`; no payment-binding code appears in the extracted file (F-033).
 - [x] Establish whether the cached Contracts image was used by the local Contracts deployment container. The read-only Docker check identifies contracts-contracts-1 as based on the exact image digest; it started at 2026-12-24T15:04:26.868619757Z, exited at 2026-12-24T15:08:08.255252848Z, and returned code 3 (F-034).
