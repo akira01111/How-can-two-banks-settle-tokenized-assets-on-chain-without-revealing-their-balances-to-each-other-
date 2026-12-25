@@ -119,3 +119,19 @@ The withdraw-credit binding integration is wired into the same Private Network H
 - `Dvp.addEnygmaDvpIntegrationAddress` grants the integration the scoped ENYGMA_CREATOR role for that Dvp instance.
 
 This establishes source-level architecture relevance of the historical withdraw-credit binding gap to the PNH Enygma+DvP deployment path. It still does **not** establish that the cached image digest contains either the pre-fix or fixed file, or what version is currently deployed in any named PNH. See F-032 and S-RAY-023.
+
+
+## Follow-up — unfiltered deployment log identifies Privacy Node B, not PNH
+
+The user supplied the final 180 lines of `docker logs --timestamps` for `contracts-contracts-1`. The log explicitly identifies `PRIVACY NODE: B` and `CHAIN ID: 12346`. It shows the following completed before failure:
+
+- AccessManager libraries and RaylsAccessManagerV1.
+- Batch 1: DeploymentProxyRegistryV1, RNUserGovernanceV1, RNMessageExecutorV1 and RNMessageDispatcherV1.
+
+The process then enters `BATCH 2: Rayls Node Dependent Contracts` and fails with `PUBLIC_CHAIN_ID not set` at `privacy-node-batches.ts:40`. The pinned source confirms that this guard is at the beginning of `deployRaylsNodeSystemBatch`, before its RNEndpointV1 and RNContractFactoryV1 deployment calls. In `privacy-node.ts`, the call to `deployRaylsNodeSystemBatch` is awaited before `deployCoreContractsBatch` and `deployAdditionalContractsBatch`; thus the later PN batches were not reached in this task attempt. The later PN additional batch includes EnygmaPNEvents, but this is not the PNH EnygmaFactory deployment.
+
+Crucial distinction: the PNH `EnygmaFactory` is deployed through the separate `private-hub.ts` PHASE 2 / `deployEnygmaSystemBatch` path. The supplied log is from `privacy-node.ts`; it does not show whether a separate PNH deployment was run. It therefore cannot be used to conclude either that PNH EnygmaFactory was deployed or that it was not deployed.
+
+**Updated verdict:** pre-fix image used by a partially successful local Privacy Node B deployment attempt — VERIFIED. Completion of the dependent RN batch — FAILED at the PUBLIC_CHAIN_ID precondition. Execution of the separate PNH EnygmaFactory deployment — UNKNOWN. Deployment of a pre-fix EnygmaDvpIntegration instance — NOT ESTABLISHED. Production exposure — NOT ESTABLISHED.
+
+Next verification should target the preserved local PNH chain/registry separately, using read-only calls. Do not restart or redeploy the Privacy Node container to attempt to fill the missing environment variable.
