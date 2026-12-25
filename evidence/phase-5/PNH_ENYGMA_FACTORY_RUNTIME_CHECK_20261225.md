@@ -86,7 +86,7 @@ All source references below are pinned to `ed8863885c8ed5d5d317d47a34c0639071926
 |---|---|---|---|
 | Event scanner | `evidence/phase-5/scan_pnh_factory_events.mjs` | Reproducible method/tool | Stored in main repository; read-only JSON-RPC scanner |
 | Runtime/event analysis | `evidence/phase-5/PNH_ENYGMA_FACTORY_RUNTIME_CHECK_20261225.md` | Derived report | Stored in main repository |
-| Raw event scan JSON | `evidence/phase-5/raw/pnh_factory_event_scan.json` | Raw RPC capture | Reported present in secondary Codespace; not yet copied to the main repository or independently re-hashed there |
+| Raw event scan JSON | `evidence/phase-5/raw/pnh_factory_event_scan.json` | Raw RPC capture | Reported present in originating Codespaces workspace; not yet copied to the main repository or independently re-hashed there |
 
 The terminal output and reported checksum are user-supplied. The raw JSON bytes have not yet been independently verified in the main repository. The report and register entries are derived records and do not replace the raw request/response archive.
 
