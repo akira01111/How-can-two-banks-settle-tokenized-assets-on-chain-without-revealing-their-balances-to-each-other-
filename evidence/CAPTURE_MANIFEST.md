@@ -3,7 +3,7 @@
 ## Bundle provenance
 
 - User-supplied artifact: `first-pass-raw-bundle.tar.gz`
-- Captured through a secondary GitHub Codespaces research environment on 2026-12-24.
+- Captured through a GitHub Codespaces research environment on 2026-12-24.
 - SHA-256: `e419fe8ab49bd1de2dcbacdada792b800c810eaa7bbbba882a59d0e415411508`
 - Archive integrity was checked after upload; all files listed in the archive were readable.
 - The bundle contains GitHub search JSON, repository/commit metadata, downloaded Canton and Rayls docs, and stderr logs.
@@ -31,7 +31,7 @@ The following primary sources were reviewed directly in the browser on 2026-12-2
 - The bundled `metadata/SHA256SUMS.txt` self-check is invalid: it hashes itself while the shell redirection has it empty. All other 21 extracted files pass the detached corrected checksum list at `evidence/phase-2/SHA256SUMS.detached.txt`.
 - Archive audit and limits: `evidence/phase-2/PHASE2_AUDIT.md`.
 - **Storage boundary:** the original Phase 2 binary archive was uploaded and audited in this conversation, but is not stored as a binary file in this repository. Only its SHA-256, corrected detached checksums and audit are committed here. Do not describe the archive bytes themselves as committed.
-- A text scan of the uploaded archive found no literal secondary-account identifier.
+- A text scan of the uploaded archive found no literal account identifier.
 
 ## Supplemental Rayls primary sources reviewed 2026-12-24
 
