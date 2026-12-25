@@ -2,7 +2,7 @@
 
 ## Review status
 
-DOCUMENTATION AND STATIC SOURCE REVIEW COMPLETE; LOCAL DEMO PNH READ-ONLY RUNTIME LOOKUP ALSO RECORDED — checked 2026-12-24. No DvP transaction was executed and no production PNH was inspected.
+DOCUMENTATION AND STATIC SOURCE REVIEW COMPLETE; LOCAL DEMO PNH READ-ONLY RUNTIME CHECKS RECORDED — updated 2026-12-25. Factory/Creator configuration and event history were checked on a local PNH. No DvP transaction was executed and no production PNH was inspected.
 
 ## Scope boundary
 
@@ -65,7 +65,7 @@ This review concerns Enygma Sovereign and private cross-chain DvP. Enygma Public
 - The actual runtime lookup chain is therefore: target network's PNH RPC + its `PNH_DEPLOYMENT_PROXY_REGISTRY` → registry `Dvp` address → `Dvp.verifierContractAddress()` → aggregator's three verifier proxy references → each proxy's verifier implementation reference → runtime code and code hash.
 - The DvP verifier references are private storage fields, not public getters. In the reviewed contracts, `RaylsAccessManaged` keeps its authority in an ERC-7201 namespaced slot, leaving the aggregator's declared addresses and each proxy's `verifierAddress` as ordinary Solidity storage. A runtime script can read those slots using `eth_getStorageAt`; the exact slot map must still be checked against the deployed contract version before interpreting it.
 - **Important distinction:** the separate `raylsnetwork/Enygma` research repository contains a `GenericGroth16Verifier.sol`, but the pinned Sovereign PNH deployment task wires a `DvpVerifierAggregator` plus three specialised verifier contracts and proxies. Do not treat the research-repository GenericGroth16Verifier as the deployed Sovereign DvP verifier address or implementation.
-- The `0x4807…` value in `.env.example-local` is a local-development example paired with `http://private-hub:3445`, not a production address. No target-network RPC, chain ID, registry address, verifier addresses or runtime code hashes were available in this review.
+- The `0x4807…` value in `.env.example-local` is a local-development example paired with `http://private-hub:3445`, not a production address. No production/partner-network RPC, chain ID, registry address, verifier addresses or runtime code hashes were available in this review. The separate local-demo PNH runtime observations are recorded under F-026 to F-029 and F-041 to F-042 below.
 
 ## Remaining verification scope
 
@@ -102,3 +102,15 @@ Operational question: establish whether the local Proofs API image/key set is pa
 ### Raw runtime hash mismatch hypothesis for aggregator and proxies (open)
 
 The direct source files for DvpVerifierAggregator and the three specialised verifier proxies matched the pinned checkout. Their transitive source inputs did not all remain byte-identical across the public update: DvpVerifierAggregator imports IDvp.sol, whose only change in ed886388 is a NatSpec comment above an unchanged withdrawEnygma interface signature; each verifier proxy imports a verifier implementation whose generated Groth16 key constants changed. Such imported-source changes can alter the Solidity CBOR metadata trailer appended to deployed bytecode without changing the executable opcode body. No immutable declaration was found in the four directly inspected aggregator/proxy files. This is a specific metadata-only hypothesis, not a confirmed explanation; the updated read-only script now compares hashes after removing a recognised Solidity CBOR trailer. See F-028 and the Phase 3 runtime audit.
+
+## Phase 5 local PNH EnygmaFactory/Creator runtime check — 2026-12-25
+
+- **F-041 — Factory/Creator deployment and wiring:** the local PNH (chain ID 1337) address registry resolves EnygmaFactory `0x1429859428c0abc9c2c47c8ee9fbaf82cfa0f20f`, integration Creator `0x851356ae760d987e095750cceb3bc6014560891c`, EnygmaRegistry `0xa82ff9afd8f496c3d6ac40e2a0f282e47488cfc9` and Dvp `0x6f6f570f45833e249e27022648a26f4076f48f78`. All four addresses have runtime code. Factory `registryAdd()` and `integrationCreatorAdd()` match the registered Registry and Creator. Runtime sizes and SHA-256 values are preserved in `evidence/phase-5/PNH_ENYGMA_FACTORY_RUNTIME_CHECK_20261225.md`.
+- **F-041 — Event history:** a read-only `eth_getLogs` scan from block 0 through block 18404 queried `Created(bytes32,address,address,address,address)` at the registered Factory and `IntegrationCreated(address,address,bytes32)` at the registered Creator. Both returned zero logs. The scanner reported `SCAN COMPLETE=true` and zero terminal range errors. The initial unfiltered-log script attempt failed client-side when it read `.length` from a missing RPC result; its event counts were discarded.
+- **F-042 — Registry enumeration boundary:** the pinned `EnygmaRegistry.sol` maps Enygma and DvP integration addresses by `resourceId` and exposes keyed getters, but no all-resourceId enumeration function. `Dvp.addEnygmaDvpIntegrationAddress` grants a scoped role and does not maintain an enumerable integration list. Thus, the zero-event scan does not prove that no integration exists through another deployment path or address. A known resourceId or deployment transaction history is still required.
+
+### Interpretation boundary for F-041 and F-042
+
+The supported conclusion is limited: **no Enygma creation through the inspected Factory is evidenced by the expected Factory/Creator events through block 18404 on this local PNH.** The presence and correct wiring of Factory and Creator are verified, but an EnygmaDvpIntegration instance/resourceId and a private DvP transaction are not established. This is local-demo evidence only; it is not proof about any production Private Network.
+
+Raw JSON custody is still incomplete. The executing secondary Codespace reported `evidence/phase-5/raw/pnh_factory_event_scan.json` with SHA-256 `305271a9a78eed5d76913499d5b13a15f76f0959f31cc8f78a609a5a03671caf`; its bytes have not yet been copied and independently re-hashed in the main repository. The scanner and derived report are in the main repository. See `evidence/phase-5/PNH_ENYGMA_FACTORY_RUNTIME_CHECK_20261225.md`, `evidence/phase-5/scan_pnh_factory_events.mjs`, and Sources S-RAY-030 to S-RAY-032.
