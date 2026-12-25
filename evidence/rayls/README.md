@@ -13,7 +13,7 @@ A read-only local PNH runtime check was also performed on chain ID 1337. EnygmaF
 - `raw/source-pointers.md`: pinned Enygma DvP Solidity, factory/registry/creator source locations, relayer source locations, official document URLs and captured checksums.
 - `../phase-5/PNH_ENYGMA_FACTORY_RUNTIME_CHECK_20261225.md`: local PNH runtime/event audit and interpretation boundary.
 - `../phase-5/scan_pnh_factory_events.mjs`: read-only event scanner used for the Factory/Creator event query.
-- Raw event capture expected at `../phase-5/raw/pnh_factory_event_scan.json`; it remains in the secondary Codespace and is not yet mirrored or hash-verified in the main repository.
+- Raw event capture expected at `../phase-5/raw/pnh_factory_event_scan.json`; it remains in the originating Codespaces workspace and is not yet mirrored or hash-verified in the main repository.
 - Contracts commit: `ed8863885c8ed5d5d317d47a34c063907192687a`.
 - Relayer commit: `b01b427de4cfc2ac66e75eba0d5070b73a3b137c`.
 
