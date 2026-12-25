@@ -52,13 +52,19 @@ The local environment must already expose `PNH_RPC_URL` and `PNH_DEPLOYMENT_PROX
 4. Calls `Dvp.verifierContractAddress()` to locate the DvP verifier aggregator.
 5. Reads the aggregator's three verifier-proxy references from ordinary storage slots 0, 1 and 2.
 6. Reads each proxy's verifier implementation address from ordinary storage slot 0.
-7. Retrieves the runtime bytecode for the aggregator, proxies and implementations; computes Keccak-256 hashes; and compares them with Hardhat deployed-bytecode artifacts from the pinned source build.
+7. Retrieves runtime bytecode for the aggregator, proxies and implementations; computes strict Keccak-256 hashes; and compares them with Hardhat deployed-bytecode artifacts from the pinned source build. It also recognises and strips a Solidity CBOR metadata trailer (when present), then computes a second hash for the remaining executable bytecode body.
 
 The storage-slot interpretation follows the pinned source: `RaylsAccessManaged` uses an ERC-7201 namespaced authority slot, so it does not consume ordinary sequential slots used by the verifier-address fields. The script checks the exact pinned source commit before using this layout.
 
 ## Output and limits
 
-The script writes `reports/rayls-pnh-runtime-verification.json` with the RPC URL omitted, addresses masked, chain/block identity, code hashes, bytecode sizes and artifact-match flags.
+The script writes `reports/rayls-pnh-runtime-verification.json` with the RPC URL omitted, addresses masked, chain/block identity, code hashes, bytecode sizes and artifact-match flags. For each checked contract it records both the raw runtime/artifact hash comparison and `matches_without_solidity_metadata`.
+
+Interpretation of the two comparisons:
+
+- Raw hash matches: complete runtime bytecode equality, including the Solidity metadata trailer.
+- Raw hash differs but metadata-stripped hash matches: executable bytecode bodies match after removing the recognised Solidity CBOR metadata only. This is consistent with imported-source/compiler metadata differences; it is not complete source provenance.
+- Metadata-stripped hash also differs: investigate actual opcode/code differences, compiler version/settings, build provenance, linked libraries and immutable references. Do not infer a vulnerability without understanding the code difference.
 
 Send the JSON report here. It contains no RPC URL or private key. If the report shows mismatches, do not automatically classify them as a migration: first distinguish a different deployment build, compiler metadata, proxy/implementation change or actual proof-system replacement.
 
