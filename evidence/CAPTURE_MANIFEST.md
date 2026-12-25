@@ -130,6 +130,6 @@ A read-only verifier lookup was executed against the local full-demo PNH created
 **Interpretation boundary:** no successful Enygma creation through the inspected Factory is evidenced by the two scanned event types. Because the Registry mappings require a known `resourceId` and do not expose a full enumeration method, zero logs do not prove that no integration exists through another address/path. No private DvP transaction or production deployment was tested.
 
 **Repository artifacts:**
-- Derived audit: `evidence/phase-5/PNH_ENYGMA_FACTORY_RUNTIME_CHECK_20261225.md` (blob SHA `c4fa93b1ff3a7e53a57db41b470a96666d4553c9`).
+- Derived audit: `evidence/phase-5/PNH_ENYGMA_FACTORY_RUNTIME_CHECK_20261225.md` (blob SHA `ddc27117a877396ace681d0c6f300bbce3eb8630`).
 - Reproducible scanner: `evidence/phase-5/scan_pnh_factory_events.mjs` (blob SHA `3503675d1878d9fcaba1774da6dc7d3fc0a12b27`).
 - Findings: F-041 and F-042; sources: S-RAY-030, S-RAY-031 and S-RAY-032.
