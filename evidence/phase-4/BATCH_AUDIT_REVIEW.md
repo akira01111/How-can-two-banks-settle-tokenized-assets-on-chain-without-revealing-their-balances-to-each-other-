@@ -87,7 +87,7 @@ The upstream unit test `EnygmaDvpIntegration_WithdrawBinding.t.sol` explicitly m
 - **Verified:** the pre-fix source lacked the proof-to-receipt payment commitment equality; the later source and circuit add it; the project added mismatch tests.
 - **Now established:** the cached Contracts image contains the exact pre-fix source, and the local contracts-contracts-1 deployment container used that exact image digest and started.
 - **Not established:** whether the failed deployment executed the Enygma factory/integration creation path, which integration implementation (if any) was registered on the local PNH, or whether any production network is exposed.
-- **Do not submit a vulnerability report yet:** first establish the exact image source and, if relevant, the deployed integration code/version.
+- **Do not submit this as a live vulnerability yet:** the pre-fix image's use by a local deployment attempt is established, but the failure point, whether an Enygma integration instance was created/registered, and any instance's runtime code/version remain unverified. A production target and deployed impact have not been established.
 
 ## Other source observations
 
