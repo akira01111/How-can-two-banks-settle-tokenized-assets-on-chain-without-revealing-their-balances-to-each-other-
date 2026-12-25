@@ -36,7 +36,7 @@ The separate official Ledger Model Privacy page explains subtransaction-level vi
 
 The Auditor Explorer is a network-wide oversight path: the governance listener decrypts cross-chain activity using operator-held view-key access, and the Explorer can show both sides of DvP swaps, including token/amount/address/status and transaction hash/timestamp fields. There is no scoped auditor key/view in the documented production design. A regulator or auditor can receive access through the operator and then sees the same network-wide data.
 
-**Still open:** runtime proof on the preserved local PNH (registered EnygmaFactory/DvP integration, exact runtime version, transaction trace and failure/reversal trace); deployment parity of verifier/circuit/proving-key material; and the real-world legal/contractual access arrangement. The Explorer documentation does not turn a design option into evidence of a live bank deployment.
+**Still open after the follow-up check:** identification of an EnygmaDvpIntegration instance and its resourceId; deployed integration/version parity; a private DvP transaction trace and failure/reversal trace; deployment parity of verifier/circuit/proving-key material; and the real-world legal/contractual access arrangement. The follow-up local PNH inspection confirmed EnygmaFactory, its integration Creator, EnygmaRegistry and Dvp runtime code, and verified the Factory's Registry/Creator immutable pointers. A complete scan through block 18404 found no Factory `Created` or Creator `IntegrationCreated` events at those addresses (F-041). Since Registry mappings are keyed by resourceId and not enumerable, this does not prove that no integration exists through another path (F-042). The Explorer documentation does not turn a design option into evidence of a live bank deployment.
 
 ## Excluded or non-qualifying search results
 
@@ -54,3 +54,11 @@ The article can now present all three systems with concrete architecture-level s
 - **Rayls:** the most explicit bank/bond/cash reference topology and clearest network-wide operator/auditor visibility model, but still no locally executed PNH DvP trace.
 
 No winner or production-adoption conclusion is supported. The next work should be limited to the remaining deployment/configuration checks, not more general background searching.
+
+## Addendum — local PNH Factory/Creator runtime check (2026-12-25)
+
+A follow-up read-only inspection of the local PNH (chain ID 1337) found runtime code at the registered EnygmaFactory, integration Creator, EnygmaRegistry and Dvp addresses. Factory `registryAdd()` and `integrationCreatorAdd()` matched the registered Registry and Creator addresses. A complete event scan from block 0 through block 18404 returned zero `Created(bytes32,address,address,address,address)` events at the Factory and zero `IntegrationCreated(address,address,bytes32)` events at the Creator, with no terminal range errors.
+
+This narrows the remaining runtime question: the presence and correct wiring of the Factory/Creator pair is confirmed on this local demo, but no Enygma creation through those two addresses is evidenced in the scanned history. It does not establish that no integration exists via another address or path. The Registry's `resourceId` mappings are not enumerable, and Dvp exposes no integration-list getter. See F-041/F-042, `evidence/phase-5/PNH_ENYGMA_FACTORY_RUNTIME_CHECK_20261225.md`, and `evidence/phase-5/scan_pnh_factory_events.mjs`.
+
+**Raw evidence custody:** the JSON event-scan artifact is still in the secondary Codespace. Its reported SHA-256 is recorded in the capture manifest and Source Register, but the file bytes have not yet been mirrored into the main repository.
