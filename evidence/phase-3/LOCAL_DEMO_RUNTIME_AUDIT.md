@@ -69,3 +69,23 @@ This is a discrepancy, not a root-cause conclusion. Potential causes still to te
 ## Interpretation boundary
 
 This audit records a local demo execution. The local demo uses development configuration and is not production. No account identifier, RPC URL, token, or private key is stored in these evidence files.
+
+## F-029 — Public source fingerprint for the three divergent verifier implementations
+
+**Result: VERIFIED as a source-provenance fingerprint; not a runtime/image-build attestation.**
+
+The three SHA-256 values captured from the running local contracts container exactly match the corresponding Solidity source files at public `rayls-sovereign-contracts` commit `92dc71a7c9f73a78fc4b90ee542faf6aabfe2526` (created 2026-10-14T10:26:11Z):
+
+| File | Container SHA-256 | Public commit `92dc71a` |
+|---|---|---|
+| `EnygmaJoinSplitVerifier.sol` | `395d9d815296659a3bd8576383d0e427925d150f297bbc73b9df34e2a01e5212` | exact match |
+| `Erc721OwnershipVerifier.sol` | `961d745be78fa345f21f9070f56e7e3d9b0b3104033e52a4dd9ca07439ac8bfc` | exact match |
+| `Erc1155JoinSplitVerifier.sol` | `8c23301538081f782bbdfac8e4b7eff7708d8d65444983b717781ea05df6b53b` | exact match |
+
+The pinned contracts commit `ed8863885c8ed5d5d317d47a34c063907192687a` (created 2026-10-15T16:32:19Z) contains the newer source versions already used as the local checkout baseline. A file-level review of that commit's patches for all three verifier implementations shows that the changed lines are only `uint256 constant` proof-verification-key coordinates. No non-constant lines in those three verifier source files changed in that commit. The commit message describes regenerating the Groth16 verifiers from an updated circuit setup and replacing their verifying keys.
+
+The public `rayls-sovereign-gnark-api` snapshot `be20e7fb1fcbafccbc5450d0b5900e27c2e53788` (created 2026-10-15T15:55:27Z) records a ceremony manifest at epoch 2, release version 2, curve BN254, gnark v0.14.0, with two Phase 2 contributions. The contracts commit history identifies the subsequent verifier update as epoch 2 release v2. The manifest's `*_raw.sol` SHA-256 outputs are for the raw gnark exports; the active contracts sources are generated through a conversion step. Do not compare a raw-output hash directly with a converted `Verifier.sol` source hash.
+
+**Interpretation:** the local container's three divergent verifier sources are not unexplained arbitrary content: they are exact matches to the earlier public source revision, before the later public verifying-key change. This does not identify the full contracts image source commit, prove that deployed runtime bytecode equals the earlier commit's build, or establish whether the running Proofs API uses matching old proving keys or newer epoch-2 release-v2 keys. A prover/verifier key-version mismatch remains a compatibility question, not a demonstrated exploit or production issue.
+
+Evidence: finding F-029; source S-RAY-019; local source hashes in `raw/local-demo-source-checksums.txt`; public commits linked in the Source Register.
