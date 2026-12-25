@@ -82,3 +82,17 @@ The next narrow test is to extract the source file from the cached image without
 - Fixed source blob: `ce37ba405583196d9b31f7166f59eced2f5019dd`
 
 A match will fingerprint the source file baked into the cached image. It still will not prove that an integration deployed on any PNH uses that implementation. The Proof API image digest and loaded proving-key identity need a separate check.
+
+
+## Confirmed PNH DvP deployment wiring (source-level)
+
+The withdraw-credit binding integration is wired into the same Private Network Hub DvP source deployment path reviewed for this project:
+
+- `hardhat/tasks/deploy/private-hub-batches.ts` deploys `EnygmaFactorySettings`, `EnygmaRegistry`, `EnygmaCreator`, `DvpIntegrationCreator`, and then `EnygmaFactory`.
+- `hardhat/tasks/deploy/private-hub.ts` calls the Enygma system deployment batch as part of PNH deployment and later deploys/configures the DvP system.
+- `EnygmaFactory.initiateEnygmaCreation` calls `createDvpIntegration` for each new Enygma resource.
+- `createDvpIntegration` registers the integration in EnygmaRegistry, sets it on EnygmaV1, connects its Dvp address and vault ID.
+- `addVerifiers` configures deposit/withdraw verifier addresses and calls `Dvp.addEnygmaDvpIntegrationAddress(integrationAddr)`.
+- `Dvp.addEnygmaDvpIntegrationAddress` grants the integration the scoped ENYGMA_CREATOR role for that Dvp instance.
+
+This establishes source-level architecture relevance of the historical withdraw-credit binding gap to the PNH Enygma+DvP deployment path. It still does **not** establish that the cached image digest contains either the pre-fix or fixed file, or what version is currently deployed in any named PNH. See F-032 and S-RAY-023.
