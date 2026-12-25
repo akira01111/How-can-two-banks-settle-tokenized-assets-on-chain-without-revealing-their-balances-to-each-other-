@@ -18,7 +18,7 @@ Store evidence artifacts by project and preserve their provenance.
 - **Raw evidence** is the original capture or immutable source pointer with upstream URL, access date, version/commit, file path, line range and hash where available.
 - **Derived analysis** belongs in `technical-review/` and `comparison/`; cite Finding IDs and Source IDs.
 - The first-pass archive remains the user-supplied raw bundle identified by SHA-256 in `CAPTURE_MANIFEST.md`.
-- The Phase 5 local PNH event-scan JSON is not yet committed: its reported checksum and originating-workspace custody are recorded in `CAPTURE_MANIFEST.md`. The Markdown runtime audit is derived analysis; the scanner is a reproducibility tool, not raw evidence. The Phase 2 binary archive is not committed; its SHA-256, detached checksums and audit are recorded in `phase-2/` and `CAPTURE_MANIFEST.md`. The repository does not claim a source-pointer index is a full repository snapshot.
+- The Phase 5 local PNH event-scan JSON is not yet committed: its reported checksum and the fact that the original capture remains in the originating Codespaces workspace are recorded in `CAPTURE_MANIFEST.md`. The Markdown runtime audit is derived analysis; the scanner is a reproducibility tool, not raw evidence. The Phase 2 binary archive is not committed; its SHA-256, detached checksums and audit are recorded in `phase-2/` and `CAPTURE_MANIFEST.md`. The repository does not claim a source-pointer index is a full repository snapshot.
 - A documentation observation is not a code observation; neither is a runtime test.
 
 ## Required metadata
