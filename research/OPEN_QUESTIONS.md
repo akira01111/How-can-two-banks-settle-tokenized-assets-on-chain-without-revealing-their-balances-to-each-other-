@@ -12,9 +12,10 @@ This file tracks unresolved questions. Do not convert an open question into a fa
 
 ## Canton Network
 
-- [ ] Resolve the exact Synchronizer metadata visibility semantics. The detailed developer-doc section enumerates message sizes, timestamps, confirmations and participant/validator identifiers, while the same page's summary table says the Synchronizer sees nothing and metadata is encrypted entirely (F-016).
+- [ ] Resolve the exact Synchronizer metadata visibility semantics. The detailed developer-doc section enumerates message sizes, timestamps, confirmations and participant/validator identifiers, while the same page's summary table says the Synchronizer sees nothing and metadata is encrypted entirely (F-016). The protocol privacy specification separately describes possible shape leakage including informees, encoded node size and required confirmers (F-037).
 - [ ] Verify the precise visibility model for buyer, seller, asset issuer/registrar, payment provider, hosting validator, and observers in a concrete institutional topology. Party-level and Synchronizer behavior is documented, but the full bank settlement mapping remains open.
-- [ ] Verify a production-relevant DvP flow and atomicity from a primary application or deployment. A performance-driver DAML asset-exchange sample is verified, but is not treated as a production DvP implementation.
+- [x] Verify an official cross-synchronizer cash-versus-securities DvP worked example: cash and securities move to a common settlement synchronizer and exchange in one atomic Daml transaction; reassignment steps are separate two-phase transactions (F-036).
+- [ ] Verify a production-relevant DvP deployment/runtime and exact role visibility for buyer, seller, PaymentBank, SecuritiesDepository and their validators. The official worked example is not a named bank deployment; a separate Bank 1/Bank 2 privacy example is recorded under F-037.
 - [x] Establish the detailed Synchronizer content/metadata distinction recorded in F-002; wording discrepancy remains open under the first item above.
 - [x] Record documented assumptions around participant/party validator visibility. The hosting validator sees its party's data.
 
@@ -24,7 +25,8 @@ This file tracks unresolved questions. Do not convert an open question into a fa
 - [x] Verify documented notary roles and protocol-specific visibility.
 - [x] Establish how transaction resolution/backchain sharing affects historical data visibility in Corda 5.2.
 - [x] Verify a concrete Corda 5.2 tutorial DvP flow: the AppleStamp/BasketOfApples redemption consumes the voucher and basket together and transfers the basket in one transaction (F-017).
-- [ ] Map which notary protocol the Corda 5.2 tutorial/application uses and what the notary versus counterparties can see in that exact DvP flow.
+- [x] Establish that the Corda 5.2 Apple DvP tutorial flow selects the only configured notary via `NotaryLookup.notaryServices.single()` but does not specify which protocol that notary service runs (F-038).
+- [ ] Identify the notary server CPB/protocol configured in the tutorial network, then map what the notary versus counterparties can see in that exact DvP flow.
 - [ ] Verify a financial-instrument DvP application exchanging tokenized cash/deposit against a tokenized asset; the apple tutorial is not a production bank-settlement example.
 - [ ] Verify the sample's failure and rollback path; the tutorial flow is not sufficient evidence for end-to-end failure handling.
 
@@ -44,7 +46,9 @@ This file tracks unresolved questions. Do not convert an open question into a fa
 - [x] Trace the Enygma DvP contract settlement path in the pinned official repository commit.
 - [x] Verify documented supported token standards and asset/payment combinations.
 - [x] Verify documented Hub, counterparty, and Private Network operator visibility.
-- [x] Verify documented DvP-specific auditor boundary: DvP-specific auditors are listed as unavailable. This does not resolve all deployment-level audit/API access questions.
+- [x] Verify documented DvP-specific auditor boundary: a separate DvP-specific auditor feature is listed as unavailable.
+- [x] Verify the distinct network-wide Auditor Explorer path: operator governance services decrypt cross-chain messages and the Explorer can display both DvP legs; auditors/regulators granted access by the operator see the same network-wide data, with no scoped auditor key/view (F-040).
+- [x] Record the official tokenised-asset reference topology: banks issue bonds, a cash issuer issues Enygma tokens, and private DvP exchanges bonds against cash atomically on the Hub (F-039).
 - [ ] Execute a reproducible Enygma Private Network DvP transaction and record exactly what it establishes.
 - [x] Verify from Rayls' pinned public Enygma source that the DvP Initiator and Destination circuits and Solidity Groth16 verifier use BN254 at the 2026-12-05 main-branch commit (F-020).
 - [x] Verify Rayls' 2026-12-23 guide states both Enygma Public and Enygma Sovereign still use Groth16/BN254, with migration under audit (F-021).
