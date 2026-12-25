@@ -6,7 +6,7 @@ How can two banks settle tokenized assets on-chain without revealing their balan
 
 ## Working answer to test
 
-Two banks can settle tokenized assets on-chain using privacy-preserving mechanisms and atomic Delivery-versus-Payment (DvP), without exposing their full internal balances to each other. The exact information disclosed depends on the architecture, transaction roles, and access permissions.
+Two banks can use privacy-preserving mechanisms and atomic Delivery-versus-Payment (DvP) to settle a tokenized-asset trade while keeping unrelated balances and positions outside that transaction from being disclosed to the other bank. The trade-specific information disclosed depends on the architecture, transaction roles, and access permissions.
 
 This is a research hypothesis and framing statement, not a blanket claim that every system hides every transaction detail.
 
