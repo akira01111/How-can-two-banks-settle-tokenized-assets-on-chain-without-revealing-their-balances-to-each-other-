@@ -69,8 +69,9 @@ This file tracks unresolved questions. Do not convert an open question into a fa
 ### Phase 4 batch review — withdraw-credit binding and image provenance
 
 - [x] Identify the task represented by the Contracts deployment log: it is Privacy Node B, chain ID 12346, not the Private Network Hub task. The deployment partially created AccessManager, DeploymentProxyRegistry and RN independent contracts, then stopped at the PUBLIC_CHAIN_ID guard in Batch 2 before RNEndpoint/RNContractFactory and later PN batches (F-035).
-- [ ] Determine whether a separate local PNH deployment was run and whether its PHASE 2 EnygmaFactory batch completed. The Privacy Node B log cannot answer this because the PNH EnygmaFactory is deployed through the separate private-hub.ts path.
-- [ ] If a local PNH deployment exists, read-only inspect its DeploymentProxyRegistry and EnygmaRegistry to locate EnygmaFactory and any EnygmaDvpIntegration instance. Resolve runtime code/version before claiming deployment exposure.
+- [x] Confirm a separate local PNH chain (chain ID 1337) and read-only locate registered EnygmaFactory, Enygma integration Creator, EnygmaRegistry and Dvp contracts; verify Factory immutable Registry/Creator pointers (F-041). This proves those components are present in the local Hub registry, not that every deployment batch completed.
+- [x] Scan the full local chain history through block 18404 for `Created(bytes32,address,address,address,address)` at the registered Factory and `IntegrationCreated(address,address,bytes32)` at the registered Creator; both scans completed without range errors and returned zero logs (F-041).
+- [ ] Identify any EnygmaDvpIntegration instance/resourceId. The Factory/Creator event result does not establish absence through other deployment paths; EnygmaRegistry has no resourceId enumeration and Dvp has no integration-list getter (F-042). Recover resourceId(s) or deployment transaction history, then query the keyed registry getters and inspect any identified integration's runtime code/version.
 
 
 - [x] Establish from pinned PNH deployment source that EnygmaFactory creates EnygmaDvpIntegration, connects it to Dvp and vault ID, registers deposit/withdraw verifiers, and adds the integration to Dvp (F-032).
