@@ -59,7 +59,7 @@ This is a discrepancy, not a root-cause conclusion. Potential causes still to te
 ## Remaining questions
 
 - Diff and understand the three verifier implementation source files.
-- Inspect compiler/build-info settings and deployed bytecode metadata, immutable references and library linking for all seven mismatches.
+- Re-run the updated read-only audit script to compare both raw bytecode hashes and hashes after stripping a recognised Solidity CBOR metadata trailer. A normalised match would show executable-bytecode-body equality, not full source provenance.
 - Explain aggregator/proxy hash differences where source file SHA-256 matched.
 - Fix the missing `PUBLIC_CHAIN_ID` in a separate, clean local stack if a complete deployment is needed; preserve this partial stack and its volumes.
 - Run the same lookup only against a specifically authorised production PNH before making production claims.
