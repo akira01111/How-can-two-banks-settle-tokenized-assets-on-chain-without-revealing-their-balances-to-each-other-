@@ -121,3 +121,18 @@ Static source/manifest inspection only. The ceremony transcript was not independ
 | Who sees what | https://docs.rayls.com/docs/enygma-privacy-and-auditing | Reviewed 2026-12-24 |
 
 Do not use the generic single-chain `src/dvp/DvpSettlement.sol` file as evidence for Enygma private cross-chain DvP.
+
+## EnygmaFactory, Creator and registry integration path — local PNH follow-up
+
+- Accessed: 2026-12-25.
+- Repository: `raylsnetwork/rayls-sovereign-contracts`.
+- Commit: `ed8863885c8ed5d5d317d47a34c063907192687a`.
+- `src/rayls-protocol/Enygma/Enygma-Payments/EnygmaFactory.sol`, lines 73-90 and 225-250, blob SHA `f0b2a159e12cd3efeec5a92ffe60f988dc359f7a`: `initiateEnygmaCreation` lifecycle, DvP registration call, `Created` event and resourceId-keyed getters.
+- `src/rayls-protocol/Enygma/Enygma-Payments/DvpIntegrationCreator.sol`, lines 7-20, blob SHA `c9da9fe721e4f1b94ea97e470f668bbd030da63a`: creation of `EnygmaDvpIntegration` and `IntegrationCreated` event.
+- `src/rayls-protocol/Enygma/Enygma-Payments/EnygmaRegistry.sol`, lines 7-8 and 34-48, blob SHA `6090faca78dd2aae7059139b176e4b07f6db6bf3`: resourceId-keyed Enygma/integration mappings and keyed getters; no all-resourceId enumeration function.
+- `src/rayls-protocol/Enygma/Enygma-DVP/Dvp.sol`, lines 169-184, blob SHA `af2b4ecc897aaa144b77dd918f549c2a3ba15af0`: restricted integration registration setter; no public integration-list getter.
+- Immutable Factory source: https://github.com/raylsnetwork/rayls-sovereign-contracts/blob/ed8863885c8ed5d5d317d47a34c063907192687a/src/rayls-protocol/Enygma/Enygma-Payments/EnygmaFactory.sol
+- Immutable Creator source: https://github.com/raylsnetwork/rayls-sovereign-contracts/blob/ed8863885c8ed5d5d317d47a34c063907192687a/src/rayls-protocol/Enygma/Enygma-Payments/DvpIntegrationCreator.sol
+- Immutable Registry source: https://github.com/raylsnetwork/rayls-sovereign-contracts/blob/ed8863885c8ed5d5d317d47a34c063907192687a/src/rayls-protocol/Enygma/Enygma-Payments/EnygmaRegistry.sol
+
+Static source observation. It defines the event and registry boundaries used by F-041/F-042; it does not establish a deployed production integration.
