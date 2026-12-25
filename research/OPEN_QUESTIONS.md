@@ -35,8 +35,8 @@ This file tracks unresolved questions. Do not convert an open question into a fa
 - [x] Execute a read-only lookup on the local full-demo PNH: chain ID 1337, block 1977; resolve registry -> Dvp -> DvpVerifierAggregator -> three specialised verifier proxies and implementations (F-026).
 - [x] Compare nine Solidity files between the pinned contracts checkout and the running contracts container: six match and three verifier implementation files differ (F-027).
 - [x] Record seven runtime bytecode hash mismatches against artifacts compiled from the pinned source checkout on the local PNH (F-028).
-- [ ] Review the unified diffs of EnygmaJoinSplitVerifier.sol, Erc721OwnershipVerifier.sol, and Erc1155JoinSplitVerifier.sol.
-- [ ] Explain all seven runtime hash mismatches, including aggregator/proxy mismatches where the compared source files match; inspect compiler version/settings, metadata, immutable references, and linked libraries.
+- [x] Fingerprint the three divergent verifier sources against public commit history: all three container source hashes exactly match contracts commit `92dc71a` (2026-10-14); commit `ed886388` (2026-10-15) changes only their generated Groth16 verification-key constants (F-029).
+- [ ] Explain the seven runtime hash mismatches. The three implementation source divergences are now fingerprinted to the pre-key-rotation public source revision, but runtime bytecode provenance remains open. Inspect build-info, compiler metadata/settings, transitive import sources, linked libraries and any immutable references; determine why aggregator/proxy runtime hashes differ where the directly compared source files match.
 - [ ] If a complete local deployment is needed, correct the missing PUBLIC_CHAIN_ID in a separate clean stack; preserve the existing partial stack and its volumes.
 
 
