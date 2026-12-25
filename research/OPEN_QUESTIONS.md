@@ -64,6 +64,7 @@ This file tracks unresolved questions. Do not convert an open question into a fa
 
 ### Phase 4 batch review — withdraw-credit binding and image provenance
 
+- [x] Establish from pinned PNH deployment source that EnygmaFactory creates EnygmaDvpIntegration, connects it to Dvp and vault ID, registers deposit/withdraw verifiers, and adds the integration to Dvp (F-032).
 - [ ] Inspect the cached Contracts image digest `sha256:2d11c35434cbea4e5ae606c04f91fbe7518b71c5c65973a429d466291a3b879d` for `EnygmaDvpIntegration.sol`; compare its Git blob hash with pre-fix blob `ea21d62150152ecbd28d8f53a27352b511c64017` and fixed blob `ce37ba405583196d9b31f7166f59eced2f5019dd`. A cached image match does not by itself prove the image was running or deployed.
 - [ ] If a local deployment still exists, identify the integration contract address and read-only runtime source/version actually used; do not infer current exposure from cached image metadata.
 - [ ] Identify the source revision and loaded proving-key files for cached Proof API image digest `sha256:794e6742ac61aa080b202dbc8ebe85e8ed92f62f95ded1c5ae39ff005d93f29a`; verify compatibility with the selected withdrawal verifier release.
