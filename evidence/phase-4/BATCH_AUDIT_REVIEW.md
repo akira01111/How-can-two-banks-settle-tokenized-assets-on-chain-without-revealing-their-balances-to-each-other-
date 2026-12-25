@@ -16,7 +16,7 @@ The extraction was performed with `docker create` plus `docker cp`; the containe
 | Extracted file SHA-256 | `a6e21963727356eb9866c9d2cf6418a906f53821f6e0c0e9f8ccd52a98aed43a` |
 | `_checkPaymentBinding` / `PaymentCommitmentMismatch` / `transaction.commitments` grep | No matches |
 
-This is an exact source-content match to the pre-fix EnygmaDvpIntegration source, not just a matching tag or commit message. It demonstrates the cached image contains that historical implementation. It does **not** demonstrate that the image was running, that the earlier local PNH deployment container completed Enygma system deployment, or that a deployed PNH has an integration contract with this implementation. The deployment-exposure question remains OPEN. See F-033 and S-RAY-024.
+This is an exact source-content match to the pre-fix EnygmaDvpIntegration source, not just a matching tag or commit message. It demonstrates the cached image contains that historical implementation. A subsequent read-only Docker check confirmed that the same image digest was used by the local contracts-contracts-1 deployment container, which started and later exited with code 3. This proves image use by a deployment attempt, but not that the deployment reached Enygma factory/integration creation or that a contract instance with this source was deployed. The deployment-instance question remains OPEN. See F-033–F-034 and S-RAY-024–S-RAY-025.
 
 # Phase 4 — five-repository batch review and Enygma withdraw-credit binding
 
@@ -85,7 +85,8 @@ The upstream unit test `EnygmaDvpIntegration_WithdrawBinding.t.sol` explicitly m
 ### Evidence classification
 
 - **Verified:** the pre-fix source lacked the proof-to-receipt payment commitment equality; the later source and circuit add it; the project added mismatch tests.
-- **Not established:** whether the local cached Contracts image contains the old or fixed source; whether a particular local or production integration was deployed from that image; whether any production network remains exposed.
+- **Now established:** the cached Contracts image contains the exact pre-fix source, and the local contracts-contracts-1 deployment container used that exact image digest and started.
+- **Not established:** whether the failed deployment executed the Enygma factory/integration creation path, which integration implementation (if any) was registered on the local PNH, or whether any production network is exposed.
 - **Do not submit a vulnerability report yet:** first establish the exact image source and, if relevant, the deployed integration code/version.
 
 ## Other source observations
@@ -94,14 +95,16 @@ The separate `raylsnetwork/Enygma` monorepo main snapshot includes DvP circuit s
 
 Selected branch refs were followed selectively for relayer locks, prover loopback, proof-server guards, verifier slot manifests and DvP edge cases. The batch's branch inventory is not an exhaustive review of all branches.
 
-## Next verification — inspect the cached Contracts image source
+## Follow-up — determine whether the failed deployment instantiated Enygma
 
-The next narrow test is to extract the source file from the cached image without starting a container or changing an existing stack, then compare its Git blob SHA with the two public revisions:
+The source extraction step is complete: the image contains the pre-fix EnygmaDvpIntegration source. A separate read-only Docker check then identified two containers based on that image digest:
 
-- Pre-fix source blob: `ea21d62150152ecbd28d8f53a27352b511c64017`
-- Fixed source blob: `ce37ba405583196d9b31f7166f59eced2f5019dd`
+- rayls-source-check-16415: status Created, exit code 0, no start timestamp. This was the temporary extraction container and was not started.
+- contracts-contracts-1: status Exited (3), started 2026-12-24T15:04:26.868619757Z, finished 2026-12-24T15:08:08.255252848Z. This is the actual local deployment-container attempt using the pre-fix image.
 
-A match will fingerprint the source file baked into the cached image. It still will not prove that an integration deployed on any PNH uses that implementation. The Proof API image digest and loaded proving-key identity need a separate check.
+The log filter searched the last 500 lines for EnygmaFactory, DvpIntegration, withdrawFromDvp, EnygmaRegistry and registerDvpIntegration; no matching lines were returned. This is only a filtered-log observation, not proof that those code paths did not execute. The non-zero exit means the deployment attempt did not complete successfully.
+
+The next read-only check is to inspect the relevant deployment container's unfiltered tail and identify the exact failure point, then inspect the local PNH registry for any partially created EnygmaFactory/integration records. Do not restart containers, redeploy, prune, or reset the stack. Even if an integration address is found, resolve its runtime code and compare it against source/build artifacts before making an exposure claim. The Proof API image digest and loaded proving-key identity remain a separate open item.
 
 
 ## Confirmed PNH DvP deployment wiring (source-level)
