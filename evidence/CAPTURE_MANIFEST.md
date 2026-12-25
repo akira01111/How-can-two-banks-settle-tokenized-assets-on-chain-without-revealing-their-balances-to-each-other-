@@ -104,3 +104,12 @@ A read-only verifier lookup was executed against the local full-demo PNH created
 - Local contracts image digest: `sha256:2d11c35434cbea4e5ae606c04f91fbe7518b71c5c65973a429d466291a3b879d`; image revision/version labels were empty.
 - All seven runtime bytecode hashes compared by the script differed from the pinned-build artifacts. The mismatch cause remains OPEN; three source implementation files also differ from the pinned checkout.
 - **Boundary:** local demo only. No DvP transaction was executed, and no production Private Network RPC or deployed bytecode was verified. The raw terminal prompt/account identifier was not copied into repository files; the retained evidence omits RPC credentials and private keys.
+
+## Follow-up source-provenance fingerprint — 2026-12-25
+
+- The three verifier implementation source hashes captured from the local contracts container were compared with the public contracts repository history.
+- All three hashes exactly match the source files at `rayls-sovereign-contracts` commit `92dc71a7c9f73a78fc4b90ee542faf6aabfe2526` (2026-10-14), not the later pinned source baseline `ed8863885c8ed5d5d317d47a34c063907192687a` (2026-10-15).
+- Reviewing the `ed886388` patches for the three files shows only generated `uint256 constant` Groth16 verification-key coordinates changed; no non-constant source lines in those files changed.
+- The API source snapshot `rayls-sovereign-gnark-api` commit `be20e7fb1fcbafccbc5450d0b5900e27c2e53788` records epoch 2, release v2, BN254, gnark v0.14.0 and two Phase 2 contributions.
+- This fingerprints the local source files to a pre-key-rotation public revision. It does not identify the contracts image's full source commit or establish which proving-key files the local Proofs API loaded. Runtime bytecode provenance and prover/verifier compatibility remain OPEN.
+- Details: F-029, S-RAY-019, and `evidence/phase-3/LOCAL_DEMO_RUNTIME_AUDIT.md`.
