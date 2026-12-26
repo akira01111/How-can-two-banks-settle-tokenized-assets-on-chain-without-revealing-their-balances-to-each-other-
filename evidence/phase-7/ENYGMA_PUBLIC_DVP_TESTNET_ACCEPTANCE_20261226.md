@@ -49,9 +49,9 @@ The 431.3743 RLS amount is the gas amount the UI says it splits off before accep
 
 **Transaction hash**
 
-`0x8e17a29c349c99b9f9a31acac579a79eb404c254a54f449e5b79583893402b19f`
+`0x8e17a29c349c99b9fa31acac579a79eb404c254a54f449e5b79583893402b19f`
 
-[Open transaction in Rayls testnet explorer](https://testnet-explorer.rayls.com/tx/0x8e17a29c349c99b9f9a31acac579a79eb404c254a54f449e5b79583893402b19f)
+[Open transaction in Rayls testnet explorer](https://testnet-explorer.rayls.com/tx/0x8e17a29c349c99b9fa31acac579a79eb404c254a54f449e5b79583893402b19f)
 
 Explorer fields visible in the recording:
 
