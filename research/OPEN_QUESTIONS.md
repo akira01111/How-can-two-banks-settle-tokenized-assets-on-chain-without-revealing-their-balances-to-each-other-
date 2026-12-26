@@ -2,6 +2,12 @@
 
 This file tracks unresolved questions. Do not convert an open question into a factual claim without evidence. Items checked below were resolved only within the stated evidence boundary; remaining work is deliberately retained.
 
+## Title-answer investigation checkpoint — 2026-12-26
+
+All six high-level answer priorities are **PARTIALLY ANSWERED**. See `research/TITLE_ANSWER_GAP_INVESTIGATION_20261226.md` and F-043–F-049.
+
+The supported meaning of “balances” is unrelated ledger-level holdings/positions outside a specific trade. Whole legal-entity balance-sheet, nostro, all-account or liquidity-book secrecy is not established. Counterparties still learn identity and deal-specific terms; infrastructure/oversight visibility depends on architecture and deployment. This checkpoint does not close detailed checkboxes.
+
 ## Cross-project
 
 - [ ] Define precisely what “balances” means in the scenario: total bank balance sheet, account balance, token balance, or unrelated positions.
