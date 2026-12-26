@@ -1,6 +1,6 @@
 # Article Evidence Readiness Review
 
-**Review date:** 2026-12-25 (updated after parallel source-search pass)  
+**Review date:** 2026-12-26 (updated after parallel source-search pass)  
 **Basis:** current repository scope, methodology, comparison table, three technical reviews, finding/source registers, open questions and submission checklist. This is an editorial readiness assessment, not a new runtime audit.
 
 ## Executive verdict
@@ -52,7 +52,7 @@ Keep these items out of the article as factual claims until the evidence changes
 
 Interpretation: “10% Google sources” is treated as a target for **independent, web-discoverable institutional sources found through Google/web search**, not as Google being the publisher. Google is a discovery tool; the article must cite the original source page or DOI, not a Google results URL.
 
-Current source register before this addition: 41 entries, with one independent non-platform institutional/security source (Ethereum Foundation BN254 advisory). Four additional independent institutional references are now registered below, giving 5 of 45 entries (approximately 11.1%) that are independent of the three platform vendors. Recalculate the percentage against the sources actually cited in the final article; do not pad the bibliography merely to hit a ratio.
+At the 2026-12-26 checkpoint, the register contains 62 source records, including five independent institutional/security records (S-EF-001 and S-EXT-001 through S-EXT-004), approximately 8.1% of the total. Recalculate against sources actually cited in the final article; do not pad the bibliography to hit a ratio.
 
 | Source ID | External source | Intended use | Limit |
 |---|---|---|---|
@@ -88,3 +88,12 @@ For discoverability and useful AI citations, cite canonical institutional pages,
 7. Write a comparative conclusion, attach inline source links, then run the quest Writing Guide and deadline checks.
 
 **Editorial verdict:** enough to begin a responsible full draft; not enough to publish a definitive product ranking or a claim of end-to-end production bank settlement.
+
+
+## Title-answer checkpoint — 2026-12-26
+
+All six priorities remain **PARTIALLY ANSWERED**. See `research/TITLE_ANSWER_GAP_INVESTIGATION_20261226.md`; new findings F-043–F-049.
+
+Before drafting: define balances as unrelated ledger-level positions, not whole-bank balance sheet; state the counterparty knows identity and trade terms; distinguish Canton V2 executor view and unresolved metadata discrepancy; distinguish Corda non-validating from contract-verifying notary and disclose Corda 5.2 support ended April 2026; distinguish Rayls DvP Poseidon coin vaults from ordinary Pedersen account balances and its operator's Hub-crossing view; tie atomicity to each exact final transaction boundary. No platform is a production-verified winner.
+
+Article is ready to draft with qualifiers, not ready for definitive ranking or production-verified bank settlement claims.
