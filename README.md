@@ -30,7 +30,7 @@ The comparison distinguishes balance confidentiality, transaction confidentialit
 | `evidence/` | Raw capture provenance, source pointers, and checksums |
 | `technical-review/` | Project-specific technical assessments |
 | `comparison/` | Evidence-backed cross-project comparison |
-| `article/` | Publication draft |
+| `evidence/phase-7/` | Enygma Public DvP testnet-pilot report and external visual evidence links |
 | `submission/` | Quest compliance checklist |
 
 ## Evidence policy
