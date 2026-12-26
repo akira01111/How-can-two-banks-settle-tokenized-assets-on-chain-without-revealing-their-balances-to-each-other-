@@ -114,3 +114,12 @@ The direct source files for DvpVerifierAggregator and the three specialised veri
 The supported conclusion is limited: **no Enygma creation through the inspected Factory is evidenced by the expected Factory/Creator events through block 18404 on this local PNH.** The presence and correct wiring of Factory and Creator are verified, but an EnygmaDvpIntegration instance/resourceId and a private DvP transaction are not established. This is local-demo evidence only; it is not proof about any production Private Network.
 
 Raw JSON custody is still incomplete. The terminal output indicates that `evidence/phase-5/raw/pnh_factory_event_scan.json` remains in the originating Codespaces workspace; its reported SHA-256 is `305271a9a78eed5d76913499d5b13a15f76f0959f31cc8f78a609a5a03671caf`; its bytes have not yet been copied and independently re-hashed in the main repository. The scanner and derived report are in the main repository. See `evidence/phase-5/PNH_ENYGMA_FACTORY_RUNTIME_CHECK_20261225.md`, `evidence/phase-5/scan_pnh_factory_events.mjs`, and Sources S-RAY-030 to S-RAY-032.
+
+
+## Title-answer investigation update — 2026-12-26
+
+- **F-047:** Enygma Private DvP does not use ordinary Enygma payment account balances. DvP assets are discrete coins in per-asset Hub vaults, represented by Poseidon commitments, spent with ZK proofs and nullifiers. Hub swap consumes both inputs and creates new coins atomically; deposit/withdraw remain separate. Ordinary Enygma payment balances use Pedersen commitments (S-RAY-033/035).
+- **F-048:** Hub members see participant-set and event metadata, but not Enygma transfer amount/balances/recipients from the commitment. Private Network operator receives view keys and can decrypt Hub-crossing Enygma activity but cannot spend without spend keys. Documented audit view is network-wide, with no scoped view key; Public pilot is separate (S-RAY-034).
+- **F-049:** either side can cancel a pending swap; default expiry is two days, documented range >5h and <14d; initiator's locked value is replaced by a new coin. 2026-12-23 PQAI roadmap promises replacement before mainnet without a committed date; no shipped migration or verifier/proving-key parity established (S-RAY-033/036).
+
+Remaining: origin Codespace resourceId/tx history, integration instance, private DvP trace, metadata-stripped verifier comparison, circuit/key parity and actual operator/auditor governance.
