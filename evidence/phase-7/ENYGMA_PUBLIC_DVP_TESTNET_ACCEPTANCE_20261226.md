@@ -8,7 +8,7 @@
 
 This report records one end-to-end Enygma Public DvP test shown in the user-provided screen recording. It is a testnet demonstration using test tokens, not a production settlement or an institutional bank deployment.
 
-The recording is 237.1045 seconds long, with a displayed capture resolution of 1890 × 928. The original file was [Rekaman 2026-12-26 173943.mp4](https://drive.google.com/file/d/1ZxldZH70IkNNi-cDGLrQQNQTRKsuvYaP/view?usp=sharing).
+The screen recording is 237.1045 seconds long, with a displayed capture resolution of 1890 × 928. [View the screen recording](https://drive.google.com/file/d/1ZxldZH70IkNNi-cDGLrQQNQTRKsuvYaP/view?usp=sharing).
 
 Source recording SHA-256:
 
@@ -71,7 +71,7 @@ The explorer view also shows an RLS transfer from SharedVault to EnygmaRelay for
 
 Screenshots and the original screen recording are intentionally kept outside this repository. They will be linked from Google Drive after the share links are provided.
 
-- Full screen recording: [Rekaman 2026-12-26 173943.mp4](https://drive.google.com/file/d/1ZxldZH70IkNNi-cDGLrQQNQTRKsuvYaP/view?usp=sharing)
+- Full screen recording: [Screen recording](https://drive.google.com/file/d/1ZxldZH70IkNNi-cDGLrQQNQTRKsuvYaP/view?usp=sharing)
 - Wallet completion screenshot: [Open wallet completion screenshot in Google Drive](https://drive.google.com/file/d/1O6e1YJ1M56iFPhGtB0Cqz2oxnLDbxHZo/view?usp=sharing)
 - Testnet explorer screenshot: [Open explorer screenshot in Google Drive](https://drive.google.com/file/d/1FNyw70J55imvNqvJhtqRGjmBHLcZaIEd/view?usp=sharing)
 
