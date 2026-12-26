@@ -67,19 +67,15 @@ Explorer fields visible in the recording:
 
 The explorer view also shows an RLS transfer from SharedVault to EnygmaRelay for approximately 143.791457730558475752 RLS. This is consistent with the wallet receipt's displayed fee amount. The public explorer screen does not display the private trade terms shown in the wallet.
 
-## Evidence images
+## Evidence location
 
-### 1. Recipient-side DvP acceptance completed
+Screenshots and the original screen recording are intentionally kept outside this repository. They will be linked from Google Drive after the share links are provided.
 
-![Recipient-side DvP acceptance completed](./02-dvp-accepted-wallet.jpg)
+- Full screen recording: **Google Drive link pending**
+- Wallet completion screenshot: **Google Drive link pending**
+- Testnet explorer screenshot: **Google Drive link pending**
 
-This screenshot is taken from the user-provided recording at approximately 216 seconds. It shows the completed acceptance step, the two trade legs, the shielded RLS fee and the transaction link.
-
-### 2. Relayer transaction in the testnet explorer
-
-![Relayer transaction success in explorer](./03-explorer-success.jpg)
-
-This screenshot is taken from the same recording at approximately 225 seconds. It shows the transaction hash, successful `relay` method, block number, confirmations and testnet-only notice.
+The original recording's SHA-256 is recorded above so the external file can be checked against the preserved capture.
 
 ## Interpretation
 
