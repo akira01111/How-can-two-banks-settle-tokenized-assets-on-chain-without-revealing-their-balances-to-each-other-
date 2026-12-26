@@ -23,7 +23,7 @@ The sender-side form selects recipient `@kiana` and offers:
 - Recipient gives: **100 RLS**
 - Recipient receives: **0.1 USDr**
 
-The recipient-side screen displays an incoming offer from `@anaa` for 0.1 USDr in exchange for 100 RLS. The recipient selects **Accept privately**.
+The recipient-side screen displays an incoming offer from `@anara` for 0.1 USDr in exchange for 100 RLS. The recipient selects **Accept privately**.
 
 ## Acceptance flow shown in the recording
 
