@@ -32,3 +32,13 @@ INITIAL SOURCE REVIEW COMPLETE — official documentation and static DAML sample
 - Resolve exact Synchronizer metadata semantics through protocol-level material or a precise clarification of the documentation discrepancy.
 - Map buyer, seller, issuer/registrar, payment-provider and hosting-validator roles for a concrete bank settlement topology.
 - Verify a production-relevant DvP workflow and its failure/finality behavior before making a product-level claim.
+
+
+## Title-answer investigation update — 2026-12-26
+
+- **F-043:** Registry settlement material describes V2 net allocation. Executor sees all settlement legs while party/admin views are limited to their own legs; this can reduce counterparty disclosure but retains an executor trust boundary. Source access limits are recorded in S-CAN-008.
+- **F-044:** official ledger privacy documentation lists informees, encoded node/input size and required confirmers as possible shape disclosure while content remains confidential; full transaction graph is not thereby reconstructed (S-CAN-007/S-CAN-009).
+- **F-036 boundary:** cross-synchronizer DvP final settlement is one atomic transaction, but reassignment steps are separate. The Bank 1/Bank 2 privacy example (F-037) is not a runtime visibility matrix for the same topology.
+- **F-016 remains open:** summary “Synchronizer sees nothing/metadata encrypted entirely” conflicts with detailed metadata descriptions. No official clarification obtained.
+
+Remaining: one coherent topology, controlled input/change and reassignment-failure tests, production DvP trace.
