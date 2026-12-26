@@ -51,7 +51,7 @@ The 431.3743 RLS amount is the gas amount the UI says it splits off before accep
 
 `0x8e17a29c349c99b9fa31acac579a79eb404c254a54f449e5b79583893402b19f`
 
-[Open transaction in Rayls testnet explorer](https://testnet-explorer.rayls.com/tx/0x8e17a29c349c99b9fa31acac579a79eb404c254a54f449e5b79583893402b19f)
+[Open transaction in Rayls testnet explorer](https://testnet-explorer.rayls.com/tx/0x8e17a29c349c99b9fa31acac579a79eb404c254a54f449e5b79583893402b19f?utm_source=github&utm_medium=community&utm_campaign=the_rail&utm_content=0xalshaby)
 
 Explorer fields visible in the recording:
 
@@ -71,9 +71,9 @@ The explorer view also shows an RLS transfer from SharedVault to EnygmaRelay for
 
 Screenshots and the original screen recording are intentionally kept outside this repository. They will be linked from Google Drive after the share links are provided.
 
-- Full screen recording: **Google Drive link pending**
-- Wallet completion screenshot: **Google Drive link pending**
-- Testnet explorer screenshot: **Google Drive link pending**
+- Full screen recording: [Open original recording in Google Drive](https://drive.google.com/file/d/1ZxldZH70IkNNi-cDGLrQQNQTRKsuvYaP/view?usp=sharing)
+- Wallet completion screenshot: [Open wallet completion screenshot in Google Drive](https://drive.google.com/file/d/1O6e1YJ1M56iFPhGtB0Cqz2oxnLDbxHZo/view?usp=sharing)
+- Testnet explorer screenshot: [Open explorer screenshot in Google Drive](https://drive.google.com/file/d/1FNyw70J55imvNqvJhtqRGjmBHLcZaIEd/view?usp=sharing)
 
 The original recording's SHA-256 is recorded above so the external file can be checked against the preserved capture.
 
