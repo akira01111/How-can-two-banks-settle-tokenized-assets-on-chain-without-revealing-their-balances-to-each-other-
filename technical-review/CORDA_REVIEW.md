@@ -39,3 +39,12 @@ The official R3 documentation pages were reviewed in the browser. Direct `curl` 
 - Map buyer, seller, notary and other participant visibility in the same tutorial DvP flow; the tutorial selects a notary and finalizes a transaction but does not identify whether the network uses a validating or non-validating notary protocol.
 - Verify a financial-instrument application that exchanges tokenized cash/deposit against a tokenized asset; the apple voucher example is only a tutorial analogue.
 - Establish the tutorial's failure/rollback path and whether it is application-managed or protocol-level.
+
+
+## Title-answer investigation update — 2026-12-26
+
+- **F-045:** DvP can use selected asset/payment inputs and recipient/change outputs; counterparty sees the transaction it signs. Non-validating notary checks uniqueness while participants resolve backchain. TPE/contract-verifying notary limits participant predecessor visibility through filtered transactions/Merkle proofs but gives notary full content (S-COR-010/011).
+- **Notary protocol remains unknown:** AppleStamp/BasketOfApples selects the sole notary service via NotaryLookup but does not identify its CPB/protocol (F-038).
+- **F-046:** ledger repair recovers a node that failed to persist already notarised/finalised data; it is not reversal of committed transactions. R3 lists Corda 5.2 end of support at end-April 2026 (S-COR-012).
+
+Remaining: financial-instrument cash/security CorDapp, named-network CPB/protocol, full failure traces.
