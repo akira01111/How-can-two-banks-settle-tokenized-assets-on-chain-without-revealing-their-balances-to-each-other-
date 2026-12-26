@@ -133,3 +133,8 @@ A read-only verifier lookup was executed against the local full-demo PNH created
 - Derived audit: `evidence/phase-5/PNH_ENYGMA_FACTORY_RUNTIME_CHECK_20261225.md` (blob SHA `ddc27117a877396ace681d0c6f300bbce3eb8630`).
 - Reproducible scanner: `evidence/phase-5/scan_pnh_factory_events.mjs` (blob SHA `3503675d1878d9fcaba1774da6dc7d3fc0a12b27`).
 - Findings: F-041 and F-042; sources: S-RAY-030, S-RAY-031 and S-RAY-032.
+
+
+## Supplemental source review — title-answer investigation (2026-12-26)
+
+S-CAN-008/009, S-COR-010/011/012 and S-RAY-033/034/035/036 support F-043–F-049 and `research/TITLE_ANSWER_GAP_INVESTIGATION_20261226.md`. These are source URL records, not archived raw HTML snapshots. Direct follow-up verification succeeded for the Canton ledger privacy page, Corda 5.2 notary/TPE/support pages and Rayls Enygma DvP/privacy/how-it-works/roadmap pages. Some Registry, Canton component and Auditor Explorer pages could not be opened directly; the limits are recorded in SOURCE_REGISTER. No new runtime, Docker, Codespace or RPC capture was made. The investigator report is derived analysis, not raw evidence.
