@@ -34,3 +34,20 @@ Compare equivalent roles and information categories. A system that hides data fr
 - Canton: F-001 to F-005 and F-016
 - Corda 5.2: F-006 to F-008 and F-017
 - Rayls: F-009 to F-015 and F-018 to F-025
+
+
+## Title-answer checkpoint — 2026-12-26
+
+All six priorities remain **PARTIALLY ANSWERED**. Findings F-043–F-049 supplement the comparison; they do not establish a production runtime.
+
+| Dimension | Canton | Corda 5.2 | Rayls Enygma Sovereign |
+|---|---|---|---|
+| Settlement object | Allocation/holding and party-specific projection; V2 net allocation limits party/admin view while executor sees all legs. | Selected UTXO inputs and recipient/change outputs in one transaction; notary uniqueness distinct from validity. | DvP-specific Hub coin vault; Poseidon commitments, ZK proof and nullifier, not ordinary Enygma account-balance model. |
+| Counterparty view | Own informee projection; input/change may leak if disclosed. | Proposed inputs/outputs/change; backchain depends on notary/TPE. | Trade terms; identity apparent in a two-member network. |
+| Infrastructure view | Hosting validator sees hosted parties' data; executor all legs; Synchronizer shape/metadata. | Non-validating notary narrow uniqueness view; contract-verifying notary full content. | Hub members see metadata/commitments; operator decrypts all Hub-crossing Enygma traffic. |
+| Oversight | Observer visibility app/contract-scoped; no universal auditor key established. | App observer and network governance specific. | Operator-granted network-wide view; no scoped auditor key in documented Sovereign design. |
+| Atomicity boundary | Final Daml settlement atomic; reassignment separate and can remain pending. | UTXO transaction all-or-none; recovery after finality is repair, not rollback. | Hub swap atomic; deposit/withdraw separate. |
+| Main leakage | Informee/input/change, Synchronizer shape/timing. | Input selection/change denominations, backchain or notary full-content trust. | Mint/burn, NFT deposit/withdraw, lifecycle sharedId, timing and participant set k≤6. |
+| Evidence level | Official docs/protocol examples; no matched production runtime. | Corda 5.2 docs/tutorial; actual CPB and institutional cash/security DvP unknown; support ended April 2026. | Official docs/pinned source; local PNH has no identified integration instance or executed DvP; no production tx independently verified. |
+
+Atomicity describes the final exchange/commit step, not necessarily preparation, reassignment, lock, withdrawal and recovery lifecycle.
